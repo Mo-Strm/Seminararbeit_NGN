@@ -1,0 +1,18 @@
+version: 5
+homeassistant:
+  enabled: false
+frontend:
+  enabled: false
+mqtt:
+  base_topic: ngn/lab/zigbee
+  server: mqtt://broker:1883
+  user: ngn-lab
+serial:
+  port: /dev/conbee
+  adapter: deconz
+  baudrate: 115200
+advanced:
+  log_level: info
+  network_key: GENERATE
+  pan_id: GENERATE
+  ext_pan_id: GENERATE

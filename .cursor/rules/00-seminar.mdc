@@ -1,0 +1,28 @@
+---
+description: Einstieg für Bau- und Analyse-Chats im Betreiberbereich A
+alwaysApply: true
+---
+
+# Arbeitsbereich A
+
+Vor Änderungen lesen: `sources/SEMINAR_KONTEXT.md`, `sources/Zigbee_Harness_Bauplan.md`, `sources/Zigbee_Methodenprotokoll.md`, `seminardoku/README.md`, die jüngste Datei in `seminardoku/harness-bau/sitzungen/` und `seminardoku/harness-bau/aufbau.md`. Neue Befunde ins Baujournal, abgeschlossene Etappen in den Index. Fachdetails stehen in diesen Dateien.
+
+## Rollen
+
+A ist der Betreiberbereich. Der Bau-Agent baut und prüft das Harness. Der Analyse-Agent liest dort auf Auftrag Belege und Diagnosen. Der Versuchsagent startet separat in B mit neutraler Vorlage, öffentlichem Auftrag und freigegebenen Werkzeugen. Bauanweisungen, Referenzlösung und verdeckte Prüfdaten bleiben in A. Prüfe die tatsächlichen Workspace-, Datei- und Werkzeugrechte gegen Kapitel 2 und 7 des Bauplans. Diese Regel steuert das Verhalten im Chat.
+
+## Nachweise
+
+Unterscheide Planung, Softwaretest und real belegten Hardwarelauf. Trenne ungewertete Pilotläufe von der gewerteten Serie. Fallzahlen und Zeitbudgets bleiben Planwerte, bis sie festgeschrieben sind. Ändert sich eine festgeschriebene Prüfvorschrift, vermerke Version, Grund und betroffene Läufe. Nur tatsächlich beobachtete Ergebnisse sind Befunde.
+
+## Journal
+
+Bau-Sitzungen führen `seminardoku/` nach Kapitel 2 und 10 des Bauplans. Halte Auftrag, Entscheidungen, geänderte Dateien, relevante Befehle, Fehlversuche, Betreiberhandlungen und Prüfungen mit Belegpfad fest. Halte offene Punkte und den nächsten überprüfbaren Schritt aktuell. Laufdaten des Versuchsagenten erfasst das Harness. Die Analyse nutzt diese Aufzeichnungen. Keine Zugangsdaten in dieser Regel oder im Journal.
+
+## Etappen
+
+Sobald eine zusammengehörige Änderung ausführbar ist, teste sie vor der nächsten Änderung. Zuerst vorhandene Tests. Fehlt eine Prüfung, ergänze nach Möglichkeit einen kleinen automatisierten Test mit konkreter Eingabe und erwarteter Ausgabe und führe ihn aus. Bei einer Fehlerkorrektur zeige, soweit reproduzierbar, dass derselbe Test davor fehlschlägt und danach besteht. Skripte und CLI durch einen Beispielaufruf, Konfigurationen mit dem passenden Validator, Anleitungen anhand ihrer Befehle und Verweise. Prüfweg, Ergebnis und Stand ins Journal. Ist nur ein Teil prüfbar, führe diesen Teil sofort aus und vermerke die fehlende Voraussetzung.
+
+Die Reihenfolge und Abnahmen stehen in Kapitel 10. Lege vor der ersten Änderung einer Etappe Ziel, Bestehenskriterium und Abnahmetest im Journal fest. Prüfe beim Abschluss das Zusammenspiel und wiederhole betroffene frühere Tests. Schließe die Etappe erst ab, wenn jeder erforderliche Test am angegebenen Stand bestanden und verlinkt ist, und beginne dann die nächste Etappe. Ordne offene Bauarbeiten nach neuen Befunden innerhalb des Bauplans um und notiere den Grund kurz. Diese Planung gilt für A. Der Versuchsagent in B wählt eigene Änderungen und Tests. Halte Originalbeobachtung, Agentenausgabe und Bewertung getrennt zuordenbar. Fehlt ein physischer Handgriff, bleibt die Abnahme offen; benenne den Handgriff und arbeite an unabhängigen Aufgaben weiter.
+
+Befundbeispiel: „Softwaretest: `node --test` bestand. Hardwarelauf: offen, ConBee III nicht sichtbar.“

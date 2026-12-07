@@ -1,0 +1,128 @@
+﻿Bestandsaufnahme Arbeitsbereich A
+Zeit: 2026-12-07 03:57:02 +01:00
+Workspace: C:\Users\moris\Desktop\Seminararbeit_NGN
+
+===== git =====
+?? .cursor/
+?? operator.json
+?? sources/
+?? tests/
+git : fatal: your current branch 'master' does not have any commits yet
+In Zeile:12 Zeichen:19
++ [void]$sb.Append((git log --oneline -5 2>&1 | Out-String))
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (fatal: your cur...any commits yet:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+true
+
+===== Betriebssystem und Laufzeit =====
+OS: Microsoft Windows NT 10.0.26300.0
+v22.14.0
+11.4.1
+
+===== docker version =====
+Client:
+ Version:           28.4.0
+ API version:       1.51
+ Go version:        go1.24.7
+ Git commit:        d8eb465
+ Built:             Wed Sep  3 20:59:40 2025
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.46.0 (204649)
+ Engine:
+  Version:          28.4.0
+  API version:      1.51 (minimum version 1.24)
+  Go version:       go1.24.7
+  Git commit:       249d679
+  Built:            Wed Sep  3 20:57:37 2025
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          1.7.27
+  GitCommit:        05044ec0a9a75232cad458027ca83437aae3f4da
+ runc:
+  Version:          1.2.5
+  GitCommit:        v1.2.5-0-g59923ef
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+
+===== docker compose version =====
+Docker Compose version v2.39.2-desktop.1
+
+===== docker ps -a =====
+NAMES                         IMAGE                                          STATUS                      PORTS
+sakila-mysql                  mysql:8.4                                      Exited (255) 7 weeks ago    33060/tcp, 0.0.0.0:3307->3306/tcp
+forgejo-runner                data.forgejo.org/forgejo/runner:11             Exited (1) 7 weeks ago      
+document-converter            document-converter                             Exited (255) 2 weeks ago    0.0.0.0:8000->8000/tcp
+clye-local-nats               nats:2.14-alpine                               Exited (0) 7 weeks ago      
+e2e-sandbox-local             simonclye/clye-ai-hub-gateway:0.1              Exited (2) 7 weeks ago      
+ai-researcher-radar-adminer   adminer:4                                      Exited (255) 4 months ago   0.0.0.0:8080->8080/tcp
+ai-researcher-radar-db        postgres:16-alpine                             Exited (255) 4 months ago   0.0.0.0:5433->5432/tcp
+homeassistant                 ghcr.io/home-assistant/home-assistant:stable   Up 8 hours                  0.0.0.0:8123->8123/tcp, [::]:8123->8123/tcp
+redis-dev                     redis:latest                                   Exited (255) 4 days ago     0.0.0.0:6379->6379/tcp
+
+===== lokale Images Broker und Zigbee2MQTT =====
+
+eclipse-mosquitto:2.0 077fe4ff4c49 12 months ago
+ghcr.io/home-assistant/home-assistant:stable ae0800c81fea 56 years ago
+
+
+
+===== wsl -l -v =====
+  NAME              STATE           VERSION
+* docker-desktop    Running         2
+
+===== usbipd =====
+usbipd: nicht im PATH
+
+===== lauscht auf 1883 8883 8123 8765 =====
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+::1               8123         33200
+::                8123         25040
+
+
+
+===== serielle und ConBee-Kandidaten =====
+
+
+Status       : OK
+Class        : Ports
+FriendlyName : USB-SERIAL CH340 (COM9)
+Manufacturer : wch.cn
+InstanceId   : USB\VID_1A86&PID_7523\6&3365FBAF&0&14
+
+
+
+
+===== Home Assistant Version und Integrationstitel =====
+HA_VERSION: 2026.4.3
+sun | Sun
+go2rtc | go2rtc
+backup | Backup
+shopping_list | Shopping list
+radio_browser | Radio Browser
+google_translate | Google Translate text-to-speech
+met | Home
+bosch_shc | 192.168.2.150
+Schalter:
+switch.3d_drucker
+switch.zwischenstecker_2
+switch.zwischenstecker_3
+PLUG_COMPACT:
+3D Drucker | PLUG_COMPACT | BOSCH
+Zwischenstecker 2 | PLUG_COMPACT | BOSCH
+Pumpe Garten | PLUG_COMPACT | BOSCH
+
+===== erwartete Projektdateien =====
+sources\SEMINAR_KONTEXT.md vorhanden=True
+sources\Zigbee_Harness_Bauplan.md vorhanden=True
+sources\Zigbee_Methodenprotokoll.md vorhanden=False
+seminardoku\README.md vorhanden=False
+AGENTS.md vorhanden=False
+

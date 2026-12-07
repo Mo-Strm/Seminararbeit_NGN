@@ -1,0 +1,25 @@
+Zeit: 2026-12-07
+
+Befehl: node --test tests/serial-status.test.mjs
+Vor der Korrektur: Exitcode 1, fehlender Export normalizeSerialDevice
+Danach: pass 1, fail 0, Exitcode 0
+
+Befehl: node infra/lab-status.mjs
+conbee_sichtbar: ja
+naechste_aktion: serial-path
+com: COM3
+geraet: USB-SERIAL CH340 (COM9) | wch.cn | USB\VID_1A86&PID_7523\6&3365FBAF&0&14 | USB Serial
+geraet: USB Serial Port (COM3) | FTDI | FTDIBUS\VID_0403+PID_6015+DE03110942A\0000 | USB Serial Port
+geraet: USB Serial Converter | FTDI | USB\VID_0403&PID_6015\DE03110942 | ConBee III
+ergebnis: aufgenommen
+exitcode: 0
+
+Befehl: mode COM3
+Der Port ist vorhanden. Angezeigte Baudrate 1200 ist die Windows-Vorgabe des Treibers, keine Antwort des Koordinators.
+
+Befehl: docker run --rm alpine:3.20 sh -c "ls /dev/ttyUSB* /dev/ttyACM* /dev/serial/by-id"
+Ergebnis: keine dieser Pfade im Linux-Container.
+
+Befehl: docker run --rm --device=//./COM3 alpine:3.20 echo docker-com-test
+Ergebnis: error gathering device information while adding custom device "/COM3": no such file or directory
+exitcode: 127

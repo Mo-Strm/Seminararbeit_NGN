@@ -1,0 +1,17 @@
+name: ngn-zigbee-lab
+
+services:
+  broker:
+    image: eclipse-mosquitto:2.0
+    container_name: ngn-lab-broker
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ngn-lab-mosquitto-data:/mosquitto/data
+
+volumes:
+  ngn-lab-mosquitto-data:
+    name: ngn-lab-mosquitto-data
+    external: true

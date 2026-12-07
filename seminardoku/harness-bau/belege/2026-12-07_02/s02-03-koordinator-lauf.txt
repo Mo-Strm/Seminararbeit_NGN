@@ -1,0 +1,42 @@
+Zeit: 2026-12-07T04:22:07+01:00
+
+usbipd-win 5.3.0
+usbipd list: 1-8 0403:6015 USB Serial Converter Attached
+
+WSL docker-desktop, Gerät 1-1:
+idVendor 0403
+idProduct 6015
+manufacturer dresden elektronik
+product ConBee III
+serial DE03110942
+Treiber ftdi_sio
+Pfad /dev/ttyUSB0
+
+docker run --rm --device=/dev/ttyUSB0:/dev/conbee alpine:3.20 ls -l /dev/conbee
+Ergebnis: crw------- root root /dev/conbee
+exitcode: 0
+
+node infra/start-coordinator.mjs
+exitcode: 0
+Container ngn-lab-zigbee2mqtt gestartet, Image koenkk/zigbee2mqtt:2.14.4
+
+Auszug aus docker logs ngn-lab-zigbee2mqtt:
+Starting Zigbee2MQTT version 2.14.4 (commit #11eb3b11ecf942e1668ffefa250dc039734e30c6)
+Starting zigbee-herdsman (11.3.0)
+zh:adapter:transport: Serial port opened
+z2m: zigbee-herdsman started (resumed)
+z2m: Coordinator firmware version: {"meta":{"maintrel":80,"majorrel":2,"minorrel":6,"product":0,"revision":"0x26500900","transportrev":0},"type":"ConBee3"}
+z2m: Currently 0 devices are joined.
+z2m: Connected to MQTT server
+z2m:mqtt: MQTT publish: topic 'ngn/lab/zigbee/bridge/state', payload '{"state":"online"}'
+z2m: Zigbee2MQTT started!
+
+node infra/read-bridge-state.mjs
+nutzlast: {"state":"online"}
+exitcode: 0
+
+node infra/lab-status.mjs danach:
+conbee_sichtbar: nein
+usbipd: attached
+naechste_aktion: im-wsl-angefuegt
+Der Stick ist während der Anbindung nicht mehr als Windows-COM-Port sichtbar.

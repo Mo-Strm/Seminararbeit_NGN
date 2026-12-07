@@ -1,0 +1,20 @@
+befehl: node infra/check-broker.mjs
+zeit: 2026-12-07 04:02:16 +01:00
+exitcode: 0
+broker: ngn-lab-broker
+thema: ngn/lab/health
+nutzlast_vor_neustart: ngn-lab-ping-2026-12-07
+nutzlast_nach_neustart: ngn-lab-ping-2026-12-07
+anonym_exit: 5
+ergebnis: bestanden
+
+Folgeaufruf: docker compose -f infra/compose.yaml ps
+NAME             IMAGE                   SERVICE   STATUS          PORTS
+ngn-lab-broker   eclipse-mosquitto:2.0   broker    Up              127.0.0.1:1883->1883/tcp
+
+Folgeaufruf: docker port ngn-lab-broker
+1883/tcp -> 127.0.0.1:1883
+
+Mosquitto im Container: 2.0.22
+Log des Containers enthält das Brokerpasswort nicht.
+infra/secrets/mqtt_password wird von .gitignore erfasst.

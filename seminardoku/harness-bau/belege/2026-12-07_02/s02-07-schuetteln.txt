@@ -1,0 +1,18 @@
+Zeitfenster: 2026-12-07T04:30:19+01:00 bis 2026-12-07T04:31:03+01:00
+Quelle: infra/zigbee2mqtt/data/log/2026-12-07.04-22-02/log.log
+Thema: ngn/lab/zigbee/0x00158d00057b0012
+
+Moritz meldete danach eine einzelne Schüttelbewegung. Die Meldung mit action shake steht um 04:31:03.
+
+04:30:19 action rotate_right, action_angle 22.99, linkquality 242
+04:30:19 action rotate_right, action_angle 4.62, linkquality 236
+04:30:20 action rotate_left, action_angle -25.94, linkquality 241
+04:30:21 action rotate_left, action_angle -29, linkquality 242
+04:30:28 action slide, angle -29, linkquality 235, side 3
+04:30:30 action rotate_right, action_angle 11.12, linkquality 219, side 3
+04:30:32 action rotate_right, action_angle 77.29, linkquality 236, side 3
+04:30:56 action rotate_left, action_angle -7, linkquality 226, side 3
+04:30:59 action rotate_left, action_angle -5.71, linkquality 222, side 3
+04:31:03 action shake, angle -5.71, linkquality 233, side 3
+
+Diese Zeilen sind die Ausgabe des mitgelieferten Zigbee2MQTT-Konverters. Eine davon getrennte Rohmeldung mit Cluster, Endpunkt und Nutzdaten liegt in diesem Log nicht.

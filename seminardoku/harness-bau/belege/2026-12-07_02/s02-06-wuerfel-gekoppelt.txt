@@ -1,0 +1,13 @@
+Zeit: 2026-12-07T04:29:13+01:00
+
+Beobachtung von Moritz: Nach dem dreimaligen Blinken blinkte die LED noch einmal schnell.
+
+Log von Zigbee2MQTT:
+Device '0x00158d00057b0012' joined
+Successfully interviewed '0x00158d00057b0012', device has successfully been paired
+Device '0x00158d00057b0012' is supported, identified as: Aqara Cube (MFKZQ01LM)
+Interview status: successful, supported: true, vendor: Aqara, model: MFKZQ01LM, description: Cube
+
+node infra/permit-join.mjs 0
+{"data":{"time":0},"status":"ok"}
+exit: 0

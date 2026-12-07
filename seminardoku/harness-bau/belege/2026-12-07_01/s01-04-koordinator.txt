@@ -1,0 +1,25 @@
+Zeit: 2026-12-07 04:06:02 +01:00
+
+Befehl: node --test tests/serial-status.test.mjs tests/lab-config.test.mjs tests/step0-index.test.mjs
+Ergebnis: tests 3, pass 3, fail 0, exitcode 0
+
+Befehl: node infra/lab-status.mjs
+Ergebnis:
+conbee_sichtbar: nein
+naechste_aktion: plug-in-conbee-iii
+geraet: USB-SERIAL CH340 (COM9) | wch.cn | USB\VID_1A86&PID_7523\6&3365FBAF&0&14
+ergebnis: aufgenommen
+exitcode: 0
+
+Befehl: node infra/check-broker.mjs
+Ergebnis: nutzlast vor und nach Neustart ngn-lab-ping-2026-12-07, anonym_exit 5, ergebnis bestanden, exitcode 0
+
+Beobachtung vor der Trennung: docker compose -f infra/compose.yaml config endete mit Exitcode 1, weil NGN_CONBEE_DEVICE auch ohne Profil fehlte.
+Danach verweigert docker compose -f infra/compose.yaml -f infra/compose.coordinator.yaml config ohne diese Variable.
+Mit NGN_CONBEE_DEVICE=/dev/serial/by-id/conbee-iii-test endet derselbe Befehl mit Exitcode 0.
+Das ist ein Softwaretest mit einem Ersatzpfad, kein geöffneter Stick.
+
+Registry: koenkk/zigbee2mqtt:2.14.4 ist abrufbar.
+linux/amd64 sha256:e1e52494f785995dcfb71ee34c0acbc01e0e99c566f4d5b7e17f84bc9d8f7ead
+Lokal ist das Image nicht vorhanden. Der Container wurde nicht gestartet.
+infra/zigbee2mqtt/data existiert nicht.

@@ -1,0 +1,14 @@
+services:
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt:2.14.4
+    container_name: ngn-lab-zigbee2mqtt
+    restart: "no"
+    depends_on:
+      - broker
+    environment:
+      TZ: Europe/Berlin
+      ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD: ${NGN_MQTT_PASSWORD:-}
+    volumes:
+      - ./zigbee2mqtt/data:/app/data
+    devices:
+      - "${NGN_CONBEE_DEVICE:?ConBee-Pfad fehlt}:/dev/conbee"

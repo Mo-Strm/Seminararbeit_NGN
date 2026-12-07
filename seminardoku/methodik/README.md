@@ -1,0 +1,7 @@
+# Methodik · Status
+
+`sources/Zigbee_Methodenprotokoll.md` liegt seit dem 7. Dezember 2026 im Workspace. Es ist der Arbeitsentwurf vom 6. Dezember 2026. Die Leitfrage und die Fallzahlen stimmen mit dem Bauplan überein. Das Protokoll bezeichnet die Zahlen ausdrücklich als Startvorschläge und enthält selbst keine Hardwaremessungen.
+
+Die festgeschriebene Prüfvorschrift für die gewertete Serie liegt noch nicht unter `seminardoku/methodik/`. Bis dahin gelten die Zahlen weiter als Planwerte. Aufnahmen davor sind Planung oder ungewerteter Pilot.
+
+Moritz hat am 7. Dezember 2026 `switch.3d_drucker` als geplante Zwischensteckdose benannt. Das ist eine Festlegung der Entität, keine beobachtete Lampenschaltung. In Home Assistant heißt das Gerät „3D Drucker“, Modell `PLUG_COMPACT`. Eine Automation mit dem Alias „3D Drucker Switch“ schaltet dieselbe Entität. Sie bleibt aktiv und ist bei Versuch B als möglicher zweiter Schaltweg zu beachten.
