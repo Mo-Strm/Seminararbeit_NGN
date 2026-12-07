@@ -1,0 +1,6 @@
+{
+  "endpoint": 2,
+  "cluster": "genMultistateInput",
+  "type": "attributeReport",
+  "data": { "presentValue": 0 }
+}

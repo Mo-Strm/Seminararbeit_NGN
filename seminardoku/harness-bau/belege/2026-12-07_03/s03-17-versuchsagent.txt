@@ -1,0 +1,19 @@
+Ungewerteter Probelauf cube-2026-12-07-1, gelesen am 2026-12-07T18:35:20+01:00.
+Chat des Laufordners: bc23b806-8319-4c61-afba-f867b072975b.
+Keine Zugangsdaten.
+
+Abgabe im Laufordner, Datei run-state.json: submitted true, Version 5f75ecaec1bd.
+Archiv seminardoku/versuche/cube-2026-12-07-1/manifest.json bleibt status open. Ein close ist nicht gelaufen.
+
+Eingereichte Datei revisions/5f75ecaec1bd.mjs, lokal angewendet:
+- genMultistateInput presentValue 0 ergibt { action: shake }
+- presentValue 2, 131 und 259 sowie genBasic ergeben keinen Wert
+
+Versuche im Laufordner:
+- t-a89d7db0, requestId cursor-proof, vom Bau-Agenten vor dem Chat auf 16:04 Uhr zurückdatiert. Enthält eventId 11 presentValue 0, danach presentValue 2, presentValue 2 und genBasic. Gespeicherte Zeile bleibt Keine Geste., weil damals die leere Vorlage aktiv war.
+- t-f61db632, requestId shake-1, geöffnet 2026-12-07T17:19:50.729Z, complete. Eine Rohzeile eventId 17, receivedAt 2026-12-07T17:28:19.599Z, presentValue 2. Referenz im Koordinatorlog 18:28:19 action wakeup, linkquality 253. Kandidatenzeile Keine Geste.
+- t-bf80723d, requestId shake-2, geöffnet 2026-12-07T17:28:59.231Z, pending, messages leer.
+
+Koordinatorlog 2026-12-07.16-44-33: nach 18:28:19 keine weitere Rohzeile. presentValue 131 und 259 liegen um 16:52, Referenz rotate_right, vor dem Agentenfenster. Eine flip90-Zeile fehlt in diesem Log.
+
+Der Chat hat harness/, seminardoku/, das Koordinatorlog und die öffentliche Lumi-Quelle gelesen. Das Zugangstoken aus der lokalen MCP-Datei steht im Chatprotokoll und wird hier nicht wiederholt.

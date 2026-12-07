@@ -1,0 +1,17 @@
+Zeitfenster: 2026-12-07T16:52:32+01:00 bis 2026-12-07T16:53:19+01:00
+Gerät: 0x00158d00057b0012, weiterhin MFKZQ01LM. Kein neues device_joined.
+
+16:52:32 device_announce desselben Würfels.
+
+Zusammengehöriges Paar um 16:52:42:
+Roh eventId 1, Endpunkt 2, Cluster genMultistateInput, type attributeReport, data.presentValue 131.
+Referenz im selben Sekundentakt: action flip180, linkquality 225, side 3.
+
+Zusammengehöriges Paar um 16:52:43:
+Roh eventId 2, Endpunkt 3, Cluster genAnalogInput, data.presentValue 165.8499755859375.
+Referenz: action rotate_right, action_angle 165.84, linkquality 231, side 3.
+
+16:53:13 Roh eventId 5, Cluster genBasic, modelId lumi.sensor_cube.aqgl01, Spannung 3315 mV.
+Referenz derselben Sekunde: battery 100, voltage 3315, device_temperature 18, side 3. Kein neues action.
+
+Danach bis 16:53:19 weitere Drehungen, jeweils Rohzeile und Konverterzeile. Ein shake ist in diesem Fenster nicht enthalten.

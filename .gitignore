@@ -1,3 +1,4 @@
+.cursor/mcp.json
 infra/secrets/
 infra/mosquitto/passwordfile
 infra/zigbee2mqtt/data/

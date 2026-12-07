@@ -1,0 +1,5 @@
+start 2026-12-07T15:48:20.691Z
+ngn/lab/zigbee/raw {"eventId":0,"type":"listener-check"}
+Timed out
+
+exit 27 2026-12-07T15:51:20.930Z

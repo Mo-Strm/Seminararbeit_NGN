@@ -1,0 +1,13 @@
+Zeit: 2026-12-07T17:04:02+01:00
+Gerät: 0x00158d00057b0012
+Moritz meldete vorher eine einzelne Schüttelbewegung.
+
+Roh eventId 11, receivedAt 2026-12-07T16:04:02.738Z
+Endpunkt 2, Cluster genMultistateInput, type attributeReport
+data.presentValue 0
+rawData Base64 GAIKVQAhAAA=
+
+Referenz im selben Sekundentakt auf ngn/lab/zigbee/0x00158d00057b0012:
+action shake, linkquality 238, battery 100, side 3, voltage 3105, device_temperature 20
+
+In diesem Sekundenfenster gibt es keine zweite Gestenmeldung.

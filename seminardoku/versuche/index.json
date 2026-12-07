@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "id": "cube-2026-12-07-1",
+      "task": "cube-shake",
+      "status": "open",
+      "path": "cube-2026-12-07-1"
+    }
+  ]
+}

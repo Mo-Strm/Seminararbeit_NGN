@@ -13,6 +13,7 @@ serial:
   baudrate: 115200
 advanced:
   log_level: info
+  enable_external_js: true
   network_key: GENERATE
   pan_id: GENERATE
   ext_pan_id: GENERATE
