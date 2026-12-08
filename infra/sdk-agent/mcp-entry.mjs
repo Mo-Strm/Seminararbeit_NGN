@@ -5,7 +5,8 @@ const server = createLabMcpServer({
   workDir: '/work',
   token: process.env.MCP_TOKEN,
   runId: process.env.RUN_ID,
-  scenarioId: process.env.SCENARIO,
+  scenarioId: process.env.SCENARIO || null,
+  logFile: process.env.LOG_FILE || null,
   exposeConfig: false,
 });
 server.listen(8080, '0.0.0.0');

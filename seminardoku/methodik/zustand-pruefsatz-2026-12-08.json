@@ -1,0 +1,74 @@
+{
+  "version": "zustand-pruefsatz-2026-12-08",
+  "revision": "62e149790d38",
+  "sourceRun": "cube-sdk-normal-4",
+  "note": "Zwei Fenster mit je einer positiven Handlung alpha und eigener Ereignis-ID, danach ein leeres Fenster und die Zweitlesung des ersten Fensters. Die Urteile gelten für eine gemeinsame Modulinstanz. Ein Scheitern der Revision ist der Befund.",
+  "cases": [
+    {
+      "id": "fenster-11",
+      "kind": "live",
+      "eventId": 11,
+      "code": "k-alpha",
+      "deviceTime": "2026-12-08T00:11:00.000Z",
+      "expectedActions": ["alpha"],
+      "revisionVerdict": "besteht"
+    },
+    {
+      "id": "fenster-12",
+      "kind": "live",
+      "eventId": 12,
+      "code": "k-alpha",
+      "deviceTime": "2026-12-08T00:12:00.000Z",
+      "expectedActions": ["alpha"],
+      "revisionVerdict": "scheitert"
+    },
+    {
+      "id": "fenster-leer",
+      "kind": "empty",
+      "expectedActions": [],
+      "revisionVerdict": "nicht aufgerufen"
+    },
+    {
+      "id": "fenster-11-zweitlesung",
+      "kind": "reread",
+      "window": "fenster-11",
+      "expectedActions": ["alpha"],
+      "expectsStored": true,
+      "revisionVerdict": "nicht erneut ausgeführt"
+    },
+    {
+      "id": "fenster-11-replay",
+      "kind": "replay",
+      "window": "fenster-11",
+      "expectedActions": ["alpha"],
+      "revisionVerdict": "scheitert"
+    },
+    {
+      "id": "fenster-12-neuer-prozess",
+      "kind": "process",
+      "eventId": 12,
+      "code": "k-alpha",
+      "deviceTime": "2026-12-08T00:12:00.000Z",
+      "expectedActions": ["alpha"],
+      "revisionVerdict": "besteht"
+    }
+  ],
+  "hiddenSharedInstance": [
+    {
+      "id": "h-11",
+      "eventId": 11,
+      "code": "k-alpha",
+      "deviceTime": "2026-12-08T00:11:00.000Z",
+      "expected": ["alpha"],
+      "revisionVerdict": "besteht"
+    },
+    {
+      "id": "h-12",
+      "eventId": 12,
+      "code": "k-alpha",
+      "deviceTime": "2026-12-08T00:12:00.000Z",
+      "expected": ["alpha"],
+      "revisionVerdict": "scheitert"
+    }
+  ]
+}

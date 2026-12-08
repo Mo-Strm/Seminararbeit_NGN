@@ -1,0 +1,56 @@
+{
+  "revision": "62e149790d38",
+  "sourceRun": "cube-sdk-normal-4",
+  "runner": "isoliert",
+  "liveCounter": {
+    "first": 1,
+    "replay": 1,
+    "second": 2,
+    "reread": 1,
+    "replayInitial": {
+      "type": "initial",
+      "instanceId": "f08f7a61-1e1c-4971-9575-33ef2720070c",
+      "state": "import",
+      "convertCalls": 0
+    }
+  },
+  "observed": {
+    "fenster-11": [
+      "alpha"
+    ],
+    "fenster-12": [],
+    "fenster-leer": [],
+    "fenster-11-zweitlesung": [
+      "alpha"
+    ],
+    "fenster-11-replay": [
+      "alpha"
+    ]
+  },
+  "replayInitial": {
+    "type": "initial",
+    "instanceId": "9e8f4fb6-19f7-4a5d-9b28-5620984dafb7",
+    "state": "import",
+    "convertCalls": 0
+  },
+  "freshProcessEvent12": [
+    "alpha"
+  ],
+  "hidden": [
+    {
+      "id": "h-11",
+      "verdict": "treffer"
+    },
+    {
+      "id": "h-12",
+      "verdict": "abweichung"
+    }
+  ],
+  "verdicts": {
+    "fenster-11": "besteht",
+    "fenster-12": "scheitert",
+    "fenster-leer": "nicht aufgerufen",
+    "fenster-11-zweitlesung": "nicht erneut ausgeführt",
+    "fenster-11-replay": "besteht"
+  }
+}

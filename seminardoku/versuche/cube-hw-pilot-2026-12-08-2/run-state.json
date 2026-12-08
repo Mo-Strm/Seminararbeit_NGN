@@ -1,0 +1,8 @@
+{
+  "activeVersion": "39b735887e46",
+  "submitted": true,
+  "report": {
+    "description": "Shake wird bei genMultistateInput-Attribut presentValue === 2 als { action: 'shake' } erkannt; alle anderen Werte (z. B. 0, 93 beim Kippen) liefern keine Aktion.",
+    "limitations": "Nicht jeder physische Shake meldet presentValue 2; manche Versuche zeigen nur 93 oder 0."
+  }
+}

@@ -2,12 +2,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { appendEvent, syncRun } from './journal.mjs';
+import { closeLiveSessions, convertLive, convertReplay } from '../runner/session.mjs';
 import {
   activateCandidate,
   getTask,
-  replayMessage,
   submitCandidate,
 } from './tools.mjs';
 import {
@@ -80,12 +79,6 @@ function requestGesture(ctx, input) {
   return { trialId: trial.trialId, status: trial.status, repetition };
 }
 
-async function loadConvert(runDir, version) {
-  const file = path.join(runDir, 'revisions', `${version}.mjs`);
-  const loaded = await import(pathToFileURL(file).href);
-  return loaded.convert;
-}
-
 async function readTrial(ctx, trialId, logFile) {
   const { runDir } = ctx;
   const file = trialPath(runDir, trialId);
@@ -112,11 +105,31 @@ async function readTrial(ctx, trialId, logFile) {
     }
   }
   if (trial.status !== 'complete') {
+    if (trial.status === 'empty') {
+      appendEvent(runDir, {
+        runId: ctx.runId,
+        actor: 'harness',
+        kind: 'live_read',
+        trialId: trial.trialId,
+        requestId: trial.requestId ?? null,
+        version: null,
+        result: { output: [], line: 'Keine Geste.', executed: false, stored: false },
+      });
+    }
     return { trialId: trial.trialId, status: trial.status, messages: [], output: [], line: 'Keine Geste.' };
   }
   if (!trial.output) {
     const version = getTask(ctx.workDir ?? runDir, runDir).activeVersion;
     if (!version) {
+      appendEvent(runDir, {
+        runId: ctx.runId,
+        actor: 'harness',
+        kind: 'live_read',
+        trialId: trial.trialId,
+        requestId: trial.requestId ?? null,
+        version: null,
+        result: { output: [], line: 'Keine Geste.', executed: false, stored: false },
+      });
       return {
         trialId: trial.trialId,
         status: 'complete',
@@ -126,10 +139,13 @@ async function readTrial(ctx, trialId, logFile) {
         version: null,
       };
     }
-    const convert = await loadConvert(runDir, version);
     const output = [];
+    let instanceId = null;
+    let initialState = null;
     for (const message of trial.messages) {
-      const part = await replayMessage({ version, message, convert });
+      const part = await convertLive({ runDir, version, message });
+      instanceId = part.instanceId;
+      initialState = initialState ?? part.initial;
       output.push(...part.output);
     }
     trial.version = version;
@@ -144,7 +160,24 @@ async function readTrial(ctx, trialId, logFile) {
       trialId: trial.trialId,
       requestId: trial.requestId ?? null,
       version,
-      result: { output, line: trial.line },
+      result: {
+        output,
+        line: trial.line,
+        executed: true,
+        stored: false,
+        instanceId,
+        initialState,
+      },
+    });
+  } else {
+    appendEvent(runDir, {
+      runId: ctx.runId,
+      actor: 'harness',
+      kind: 'live_read',
+      trialId: trial.trialId,
+      requestId: trial.requestId ?? null,
+      version: trial.version ?? null,
+      result: { output: trial.output, line: trial.line, executed: false, stored: true },
     });
   }
   return {
@@ -163,12 +196,8 @@ async function replayTrial(ctx, trialId) {
   if (trial.status !== 'complete') return { status: 'error', message: 'Versuch nicht abgeschlossen' };
   const version = getTask(ctx.workDir ?? runDir, runDir).activeVersion;
   if (!version) return { status: 'error', message: 'keine Version' };
-  const convert = await loadConvert(runDir, version);
-  const output = [];
-  for (const message of trial.messages) {
-    const part = await replayMessage({ version, message, convert });
-    output.push(...part.output);
-  }
+  const played = await convertReplay({ runDir, version, messages: trial.messages });
+  const output = played.output;
   const line = operatorLine(output);
   const replay = {
     at: new Date().toISOString(),
@@ -177,6 +206,8 @@ async function replayTrial(ctx, trialId) {
     line,
     source: 'replay',
     originTrialId: trial.trialId,
+    instanceId: played.instanceId,
+    initialState: played.initial,
   };
   trial.replays = [...(trial.replays ?? []), replay];
   writeTrial(runDir, trial);
@@ -188,9 +219,24 @@ async function replayTrial(ctx, trialId) {
     trialId: trial.trialId,
     requestId: trial.requestId ?? null,
     version,
-    result: { output, line, originTrialId: trial.trialId },
+    result: {
+      output,
+      line,
+      originTrialId: trial.trialId,
+      instanceId: played.instanceId,
+      initialState: played.initial,
+    },
   });
-  return { source: 'replay', version, output, line, trialId: trial.trialId, originTrialId: trial.trialId };
+  return {
+    source: 'replay',
+    version,
+    output,
+    line,
+    trialId: trial.trialId,
+    originTrialId: trial.trialId,
+    instanceId: played.instanceId,
+    initialState: played.initial,
+  };
 }
 
 async function callTool(ctx, name, arguments_, logFile) {
@@ -401,5 +447,6 @@ export function createLabMcpServer({
     const { port } = server.address();
     writeMcpConfig(runDir, port, token);
   });
+  server.on('close', () => closeLiveSessions(runDir));
   return server;
 }

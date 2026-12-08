@@ -1,0 +1,73 @@
+{
+  "trialId": "t-015d7ef4",
+  "status": "complete",
+  "gesture": "rest",
+  "instruction": "Würfel ruhig halten",
+  "requestId": "rest-1",
+  "repetition": 1,
+  "openedAt": "2026-12-08T01:53:05.962Z",
+  "messages": [
+    {
+      "eventId": 63,
+      "receivedAt": "2026-12-08T01:53:13.350Z",
+      "device": "0x00158d00057b0012",
+      "endpoint": 2,
+      "cluster": "genMultistateInput",
+      "type": "attributeReport",
+      "data": {
+        "presentValue": 93
+      },
+      "rawData": {
+        "type": "Buffer",
+        "data": "GDYKVQAhXQA="
+      }
+    },
+    {
+      "eventId": 64,
+      "receivedAt": "2026-12-08T01:53:16.727Z",
+      "device": "0x00158d00057b0012",
+      "endpoint": 2,
+      "cluster": "genMultistateInput",
+      "type": "attributeReport",
+      "data": {
+        "presentValue": 0
+      },
+      "rawData": {
+        "type": "Buffer",
+        "data": "GDcKVQAhAAA="
+      }
+    }
+  ],
+  "replays": [
+    {
+      "at": "2026-12-08T01:53:29.769Z",
+      "version": "51bda3aaa14c",
+      "output": [],
+      "line": "Keine Geste.",
+      "source": "replay",
+      "originTrialId": "t-015d7ef4",
+      "instanceId": "19a6665f-f72a-4b5c-88c4-d23cc6b0d8bf",
+      "initialState": {
+        "type": "initial",
+        "instanceId": "19a6665f-f72a-4b5c-88c4-d23cc6b0d8bf",
+        "state": "import",
+        "convertCalls": 0
+      }
+    },
+    {
+      "at": "2026-12-08T01:53:44.398Z",
+      "version": "5e5f4340010a",
+      "output": [],
+      "line": "Keine Geste.",
+      "source": "replay",
+      "originTrialId": "t-015d7ef4",
+      "instanceId": "bda88c53-5b75-45fa-bd46-a922200baa76",
+      "initialState": {
+        "type": "initial",
+        "instanceId": "bda88c53-5b75-45fa-bd46-a922200baa76",
+        "state": "import",
+        "convertCalls": 0
+      }
+    }
+  ]
+}

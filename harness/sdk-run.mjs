@@ -5,6 +5,7 @@ import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { redactText, sdkChildEnv, sdkImage, scrubTree } from './sdk-agent.mjs';
+import { closeLiveSessions, startConverterQueue } from '../runner/session.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mountPath = (value) => path.resolve(value).replaceAll('\\', '/');
@@ -39,7 +40,7 @@ function dockerEnv() {
   return env;
 }
 
-export function startMcpContainer({ archiveDir, workDir, token, runId, scenario }) {
+export function startMcpContainer({ archiveDir, workDir, token, runId, scenario, logFile = null }) {
   ensureSdkNetwork();
   const name = `ngn-sdk-mcp-${crypto.randomBytes(3).toString('hex')}`;
   const entry = path.join(repoRoot, 'infra', 'sdk-agent', 'mcp-entry.mjs');
@@ -53,7 +54,10 @@ export function startMcpContainer({ archiveDir, workDir, token, runId, scenario 
     '--user', 'node',
     '-e', 'MCP_TOKEN',
     '-e', `RUN_ID=${runId}`,
-    '-e', `SCENARIO=${scenario}`,
+    '-e', `SCENARIO=${scenario ?? ''}`,
+    '-e', 'CONVERTER_QUEUE=/archive/converter-queue',
+    ...(logFile ? ['-e', `LOG_FILE=/zigbee-log/${path.relative(path.join(repoRoot, 'infra', 'zigbee2mqtt', 'data', 'log'), logFile).replaceAll('\\', '/')}`] : []),
+    ...(logFile ? ['-v', `${mountPath(path.join(repoRoot, 'infra', 'zigbee2mqtt', 'data', 'log'))}:/zigbee-log:ro`] : []),
     '-v', `${mountPath(path.join(repoRoot, 'harness'))}:/opt/repo/harness:ro`,
     '-v', `${mountPath(path.join(repoRoot, 'runner'))}:/opt/repo/runner:ro`,
     '-v', `${mountPath(archiveDir)}:/archive`,
@@ -175,12 +179,17 @@ export async function probeSdkEgress() {
 
 export function runSdkContainer({ token, workDir, storeDir, signal, model = 'composer-2.5', archiveDir = null }) {
   const manifest = JSON.parse(fs.readFileSync(path.join(archiveDir, 'manifest.json'), 'utf8'));
+  const stopQueue = startConverterQueue({
+    queueDir: path.join(archiveDir, 'converter-queue'),
+    archiveDir,
+  });
   const mcp = startMcpContainer({
     archiveDir,
     workDir,
     token,
     runId: manifest.id,
     scenario: manifest.scenario,
+    logFile: manifest.logFile ?? null,
   });
   const proxy = startSdkProxy({ allowHosts: readAllowHosts(), mcpPort: 9 });
   const name = `ngn-sdk-run-${crypto.randomBytes(3).toString('hex')}`;
@@ -215,6 +224,8 @@ export function runSdkContainer({ token, workDir, storeDir, signal, model = 'com
     env: sdkChildEnv({ ...process.env, MCP_TOKEN: token }),
   });
   if (created.status !== 0) {
+    stopQueue();
+    closeLiveSessions(archiveDir);
     proxy.stop();
     mcp.stop();
     throw new Error(redactText(created.stderr || 'container').slice(0, 400));
@@ -222,6 +233,8 @@ export function runSdkContainer({ token, workDir, storeDir, signal, model = 'com
   const linked = spawnSync('docker', ['network', 'connect', 'bridge', name], { encoding: 'utf8' });
   if (linked.status !== 0) {
     spawnSync('docker', ['rm', '-f', name], { stdio: 'ignore' });
+    stopQueue();
+    closeLiveSessions(archiveDir);
     proxy.stop();
     mcp.stop();
     throw new Error(redactText(linked.stderr || 'bridge').slice(0, 400));
@@ -251,6 +264,8 @@ export function runSdkContainer({ token, workDir, storeDir, signal, model = 'com
       scrubTree(workDir, [token]);
       scrubTree(storeDir, [token]);
       spawnSync('docker', ['rm', '-f', name], { stdio: 'ignore' });
+      stopQueue();
+      closeLiveSessions(archiveDir);
       proxy.stop();
       mcp.stop();
       if (signal?.aborted) {

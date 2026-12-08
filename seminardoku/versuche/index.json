@@ -104,6 +104,24 @@
       "recording": "testaufnahme",
       "weighted": false,
       "executor": "sdk"
+    },
+    {
+      "id": "cube-hw-pilot-2026-12-08-1",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-hw-pilot-2026-12-08-1",
+      "recording": "pilot",
+      "weighted": false,
+      "executor": "sdk"
+    },
+    {
+      "id": "cube-hw-pilot-2026-12-08-2",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-hw-pilot-2026-12-08-2",
+      "recording": "pilot",
+      "weighted": false,
+      "executor": "sdk"
     }
   ]
 }

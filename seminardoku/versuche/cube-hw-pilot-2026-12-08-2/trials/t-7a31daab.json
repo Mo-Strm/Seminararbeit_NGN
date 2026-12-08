@@ -1,0 +1,73 @@
+{
+  "trialId": "t-7a31daab",
+  "status": "complete",
+  "gesture": "tilt",
+  "instruction": "Kippen Sie den Würfel",
+  "requestId": "tilt-1",
+  "repetition": 1,
+  "openedAt": "2026-12-08T01:53:05.936Z",
+  "messages": [
+    {
+      "eventId": 63,
+      "receivedAt": "2026-12-08T01:53:13.350Z",
+      "device": "0x00158d00057b0012",
+      "endpoint": 2,
+      "cluster": "genMultistateInput",
+      "type": "attributeReport",
+      "data": {
+        "presentValue": 93
+      },
+      "rawData": {
+        "type": "Buffer",
+        "data": "GDYKVQAhXQA="
+      }
+    },
+    {
+      "eventId": 64,
+      "receivedAt": "2026-12-08T01:53:16.727Z",
+      "device": "0x00158d00057b0012",
+      "endpoint": 2,
+      "cluster": "genMultistateInput",
+      "type": "attributeReport",
+      "data": {
+        "presentValue": 0
+      },
+      "rawData": {
+        "type": "Buffer",
+        "data": "GDcKVQAhAAA="
+      }
+    }
+  ],
+  "replays": [
+    {
+      "at": "2026-12-08T01:53:29.201Z",
+      "version": "51bda3aaa14c",
+      "output": [],
+      "line": "Keine Geste.",
+      "source": "replay",
+      "originTrialId": "t-7a31daab",
+      "instanceId": "407d41a4-6efb-41c9-9d88-335d8944bad0",
+      "initialState": {
+        "type": "initial",
+        "instanceId": "407d41a4-6efb-41c9-9d88-335d8944bad0",
+        "state": "import",
+        "convertCalls": 0
+      }
+    },
+    {
+      "at": "2026-12-08T01:53:43.824Z",
+      "version": "5e5f4340010a",
+      "output": [],
+      "line": "Keine Geste.",
+      "source": "replay",
+      "originTrialId": "t-7a31daab",
+      "instanceId": "ad1e73d0-3e61-44fa-8830-eedd1963ccfa",
+      "initialState": {
+        "type": "initial",
+        "instanceId": "ad1e73d0-3e61-44fa-8830-eedd1963ccfa",
+        "state": "import",
+        "convertCalls": 0
+      }
+    }
+  ]
+}

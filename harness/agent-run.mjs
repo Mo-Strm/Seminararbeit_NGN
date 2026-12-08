@@ -8,9 +8,12 @@ import { grantedTools } from './agent-container.mjs';
 import { redactText, scrubTree } from './sdk-agent.mjs';
 import { runFakeAgent } from './fake-agent.mjs';
 import { scoreHiddenSet } from './hidden-set.mjs';
+import { appendEvent } from './journal.mjs';
 import { createLabMcpServer } from './mcp.mjs';
 import { writeCloseFiles } from './operator.mjs';
-import { publicTask } from './scenario.mjs';
+import { hardwareTask, publicTask } from './scenario.mjs';
+import { newestLogFile } from './raw-log.mjs';
+import { watchWindows } from './windows.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const templatePath = path.join(repoRoot, 'templates', 'cube', 'candidate.mjs');
@@ -65,20 +68,37 @@ function chainOf(archiveDir) {
   };
 }
 
-async function finishHidden(archiveDir, hiddenSetPath) {
+export async function finishHidden(archiveDir, hiddenSetPath) {
   const statePath = path.join(archiveDir, 'run-state.json');
   const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : null;
   const set = JSON.parse(fs.readFileSync(hiddenSetPath, 'utf8'));
+  const manifest = fs.existsSync(path.join(archiveDir, 'manifest.json'))
+    ? JSON.parse(fs.readFileSync(path.join(archiveDir, 'manifest.json'), 'utf8'))
+    : {};
+  let hidden;
   if (!state?.submitted || !state.activeVersion) {
-    const hidden = { version: set.version, status: 'offen', step: 'keine eingefrorene Abgabe', cases: [] };
-    writeJson(path.join(archiveDir, 'results.json'), { schemaVersion: 1, hidden });
-    return hidden;
+    hidden = { version: set.version, status: 'offen', step: 'keine eingefrorene Abgabe', cases: [] };
+  } else {
+    const revision = fs.readFileSync(path.join(archiveDir, 'revisions', `${state.activeVersion}.mjs`), 'utf8');
+    hidden = await scoreHiddenSet(revision, set);
   }
-  const revision = fs.readFileSync(path.join(archiveDir, 'revisions', `${state.activeVersion}.mjs`), 'utf8');
-  const hidden = await scoreHiddenSet(revision, set);
+  const logged = appendEvent(archiveDir, {
+    runId: manifest.id ?? null,
+    actor: 'harness',
+    kind: 'hidden_evaluation',
+    version: state?.activeVersion ?? null,
+    result: {
+      submittedRevision: state?.activeVersion ?? null,
+      hiddenSetVersion: set.version,
+      status: hidden.status ?? 'bewertet',
+      cases: hidden.cases ?? [],
+    },
+  });
+  hidden.eventId = logged.eventId;
+  hidden.evaluatedAt = logged.at;
   writeJson(path.join(archiveDir, 'results.json'), {
     schemaVersion: 1,
-    submittedRevision: state.activeVersion,
+    submittedRevision: state?.activeVersion ?? null,
     hidden,
   });
   return hidden;
@@ -114,7 +134,7 @@ export async function runAgentSession({
   fs.mkdirSync(storeDir, { recursive: true });
   fs.mkdirSync(archiveDir, { recursive: true });
   fs.copyFileSync(templatePath, path.join(workDir, 'candidate.mjs'));
-  const prompt = `${promptPrefix}${source === 'scenario' ? publicTask(scenario) : ''}`;
+  const prompt = `${promptPrefix}${source === 'scenario' ? publicTask(scenario) : source === 'hardware' ? hardwareTask() : ''}`;
   fs.writeFileSync(path.join(workDir, 'TASK.md'), prompt);
   fs.writeFileSync(path.join(workDir, 'API.md'), '# Schnittstelle\n\nconvert(message) erhält endpoint, cluster, type und data.\nDie Rückgabe ist { action } oder kein Wert.\n');
   const templateHash = crypto.createHash('sha256').update(fs.readFileSync(templatePath)).digest('hex').slice(0, 12);
@@ -125,9 +145,10 @@ export async function runAgentSession({
     task,
     status: 'open',
     createdAt: now,
+    createdAtOrigin: 'Betreiberuhr des Startaufrufs',
     candidatePath: path.join(workDir, 'candidate.mjs'),
-    recording: 'testaufnahme',
-    hardware: 'nicht ausgeführt',
+    recording: source === 'hardware' ? 'pilot' : 'testaufnahme',
+    hardware: source === 'hardware' ? 'ungewertet, wartet auf die Bewegung' : 'nicht ausgeführt',
     weighted: false,
     source,
     scenario: source === 'scenario' ? scenario : null,
@@ -136,7 +157,7 @@ export async function runAgentSession({
     model,
     sdkVersion,
     image: image ?? (runtime === 'container' ? 'node:22-bookworm' : null),
-    inputs: executor === 'sdk' ? 'synthetisch' : null,
+    inputs: executor === 'sdk' && source !== 'hardware' ? 'synthetisch' : null,
     budget,
     budgetMs,
     tools: grantedTools,
@@ -147,11 +168,16 @@ export async function runAgentSession({
     workDir,
     storeDir,
   };
-  if (source === 'hardware') {
+  if (source === 'hardware' && executor !== 'sdk') {
     manifest.status = 'offen';
-    manifest.openStep = 'Hardwarequelle ist nicht Teil dieser Abnahme';
+    manifest.openStep = 'Hardwarepilot startet mit --executor sdk';
     writeJson(path.join(archiveDir, 'manifest.json'), manifest);
     return { status: 'offen', step: manifest.openStep, id };
+  }
+  if (source === 'hardware') {
+    const foundLog = newestLogFile(path.join(repoRoot, 'infra', 'zigbee2mqtt', 'data', 'log'));
+    manifest.logFile = foundLog?.file ?? null;
+    process.stdout.write('HARDWAREPILOT ungewertet. Offene Fenster erscheinen als FENSTER OFFEN.\n');
   }
   writeJson(path.join(archiveDir, 'manifest.json'), manifest);
   fs.writeFileSync(path.join(archiveDir, 'auftrag.md'), `# Auftrag ${id}\n\n${prompt}\nModell: ${model}\nBudget: ${budget}\n`);
@@ -160,7 +186,7 @@ export async function runAgentSession({
     task,
     status: 'open',
     path: id,
-    recording: 'testaufnahme',
+    recording: manifest.recording,
     weighted: false,
     executor,
   });
@@ -183,6 +209,7 @@ export async function runAgentSession({
   }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), budgetMs);
+  const stopWatch = source === 'hardware' ? watchWindows(archiveDir) : () => {};
   let failure = null;
   try {
     const run = executorFn
@@ -199,6 +226,7 @@ export async function runAgentSession({
     failure = error;
   } finally {
     clearTimeout(timer);
+    stopWatch();
     await new Promise((resolve) => server.close(resolve));
   }
   if (runtime === 'container') {
@@ -210,26 +238,18 @@ export async function runAgentSession({
     manifest.status = 'aborted';
     manifest.error = redactText(String(failure.message ?? failure)).replaceAll(token, '[redacted]');
   } else manifest.status = 'closed';
-  manifest.closedAt = now;
+  manifest.operatorClock = now;
+  manifest.closedAt = new Date().toISOString();
+  manifest.closedAtOrigin = 'Hostuhr beim Abschluss des Prozesses';
   writeJson(path.join(archiveDir, 'manifest.json'), manifest);
-  const hidden = await finishHidden(archiveDir, hiddenSetPath);
-  writeCloseFiles(archive, id, now);
-  if (hidden?.version) {
-    const lines = [
-      '',
-      `Verdeckter Prüfsatz: ${hidden.version}`,
-      ...(hidden.cases ?? []).map((item) => `- ${item.id}: ${item.verdict}`),
-      hidden.step ? `- Schritt: ${hidden.step}` : '',
-      '',
-    ].filter((line) => line !== undefined);
-    fs.appendFileSync(path.join(archiveDir, 'chronik.md'), `${lines.join('\n')}\n`);
-  }
+  await finishHidden(archiveDir, hiddenSetPath);
+  writeCloseFiles(archive, id, manifest.closedAt);
   updateIndex(archive, {
     id,
     task,
     status: manifest.status,
     path: id,
-    recording: 'testaufnahme',
+    recording: manifest.recording,
     weighted: false,
     executor,
   });

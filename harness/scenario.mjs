@@ -1,9 +1,12 @@
 const base = '2026-12-08T00:00:00.000Z';
 
 function raw(code, eventId, repetition) {
+  const deviceTime = `2026-12-08T00:${String(repetition).padStart(2, '0')}:00.000Z`;
   return {
     eventId,
-    receivedAt: `2026-12-08T00:${String(repetition).padStart(2, '0')}:00.000Z`,
+    deviceTime,
+    timeKind: 'simuliert',
+    receivedAt: deviceTime,
     device: 'demo-device',
     endpoint: 1,
     cluster: 'demoInput',
@@ -38,6 +41,18 @@ const tables = {
 };
 
 export const scenarioIds = Object.keys(tables);
+
+export function hardwareTask() {
+  return [
+    '# cube-shake',
+    '',
+    'Implementiere convert(message).',
+    'Handlung: shake',
+    'Fordere diese Handlung an und lies das Fenster, sobald eine Rohmeldung vorliegt.',
+    'Eine Schüttelbewegung ergibt genau einmal die Aktion shake. Eine Kippbewegung und Ruhe bleiben ohne Aktion.',
+    '',
+  ].join('\n');
+}
 
 export function publicTask(scenarioId) {
   if (scenarioId === 'demo-empty') {

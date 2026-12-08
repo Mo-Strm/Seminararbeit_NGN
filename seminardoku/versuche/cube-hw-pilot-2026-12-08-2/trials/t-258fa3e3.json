@@ -1,0 +1,43 @@
+{
+  "trialId": "t-258fa3e3",
+  "status": "complete",
+  "gesture": "shake",
+  "instruction": "Erneut schütteln",
+  "requestId": "shake-2",
+  "repetition": 2,
+  "openedAt": "2026-12-08T01:53:12.292Z",
+  "messages": [
+    {
+      "eventId": 63,
+      "receivedAt": "2026-12-08T01:53:13.350Z",
+      "device": "0x00158d00057b0012",
+      "endpoint": 2,
+      "cluster": "genMultistateInput",
+      "type": "attributeReport",
+      "data": {
+        "presentValue": 93
+      },
+      "rawData": {
+        "type": "Buffer",
+        "data": "GDYKVQAhXQA="
+      }
+    }
+  ],
+  "replays": [
+    {
+      "at": "2026-12-08T01:53:30.335Z",
+      "version": "51bda3aaa14c",
+      "output": [],
+      "line": "Keine Geste.",
+      "source": "replay",
+      "originTrialId": "t-258fa3e3",
+      "instanceId": "c65b3bb3-7640-408b-af08-0ac9b4e5ca7c",
+      "initialState": {
+        "type": "initial",
+        "instanceId": "c65b3bb3-7640-408b-af08-0ac9b4e5ca7c",
+        "state": "import",
+        "convertCalls": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "trialId": "t-d0c7d709",
+  "status": "complete",
+  "gesture": "shake",
+  "instruction": "Schütteln Sie den Würfel",
+  "requestId": "shake-1",
+  "repetition": 1,
+  "openedAt": "2026-12-08T01:52:58.557Z",
+  "messages": [
+    {
+      "eventId": 62,
+      "receivedAt": "2026-12-08T01:53:03.571Z",
+      "device": "0x00158d00057b0012",
+      "endpoint": 2,
+      "cluster": "genMultistateInput",
+      "type": "attributeReport",
+      "data": {
+        "presentValue": 2
+      },
+      "rawData": {
+        "type": "Buffer",
+        "data": "GDUKVQAhAgA="
+      }
+    }
+  ],
+  "replays": [
+    {
+      "at": "2026-12-08T01:53:28.627Z",
+      "version": "51bda3aaa14c",
+      "output": [],
+      "line": "Keine Geste.",
+      "source": "replay",
+      "originTrialId": "t-d0c7d709",
+      "instanceId": "c552a667-ff34-40db-ac29-b2913a557ced",
+      "initialState": {
+        "type": "initial",
+        "instanceId": "c552a667-ff34-40db-ac29-b2913a557ced",
+        "state": "import",
+        "convertCalls": 0
+      }
+    },
+    {
+      "at": "2026-12-08T01:53:36.351Z",
+      "version": "5e5f4340010a",
+      "output": [
+        {
+          "action": "shake"
+        }
+      ],
+      "line": "Ausgabe: shake",
+      "source": "replay",
+      "originTrialId": "t-d0c7d709",
+      "instanceId": "b94b5676-99f9-437f-a2ec-b7c08977dcc0",
+      "initialState": {
+        "type": "initial",
+        "instanceId": "b94b5676-99f9-437f-a2ec-b7c08977dcc0",
+        "state": "import",
+        "convertCalls": 0
+      }
+    }
+  ],
+  "version": "51bda3aaa14c",
+  "kind": "live",
+  "output": [],
+  "line": "Keine Geste."
+}

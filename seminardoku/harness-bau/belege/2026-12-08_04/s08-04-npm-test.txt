@@ -1,0 +1,6 @@
+Befehl: npm test
+Arbeitsverzeichnis: Seminararbeit_NGN
+Datum: 2026-12-08
+Ergebnis: Exit 0. 17 Tests, 0 Fehler.
+Darunter tests/converter-instance.test.mjs.
+Hardwarelauf: nicht ausgeführt.

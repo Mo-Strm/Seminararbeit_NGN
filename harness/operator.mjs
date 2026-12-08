@@ -471,8 +471,25 @@ export function observeEmpty(archive, id, { trial, at, note }) {
   return { schemaVersion: 1, runId: id, status: 'empty', trialId: found.trialId, eventId: logged.eventId };
 }
 
-export function renderChronik({ id, closedAt, recording, trials, results, replayLines }) {
-  const lines = [`# ${id}`, '', `Geschlossen: ${closedAt}`, ''];
+export function renderChronik({
+  id,
+  createdAt = null,
+  createdAtOrigin = null,
+  closedAt,
+  closedAtOrigin = null,
+  recording,
+  trials,
+  results,
+  replayLines,
+  events = [],
+}) {
+  const lines = [`# ${id}`, ''];
+  if (createdAt) {
+    lines.push(`Angelegt: ${createdAt}`);
+    lines.push(`Herkunft angelegt: ${createdAtOrigin ?? 'nicht verzeichnet'}`);
+  }
+  lines.push(`Geschlossen: ${closedAt}`);
+  lines.push(`Herkunft geschlossen: ${closedAtOrigin ?? 'nicht verzeichnet'}`, '');
   if (results?.runStatus) lines.push(`Status: ${results.runStatus}`, '');
   if (recording === 'testaufnahme') {
     lines.push('Kennzeichnung: testaufnahme. Die Rohzeile ist synthetisch. Eine physische Würfelbewegung gehört nicht zu diesem Lauf.', '');
@@ -480,7 +497,15 @@ export function renderChronik({ id, closedAt, recording, trials, results, replay
   if (results?.nativeCheck?.status === 'offen') {
     lines.push(`Native Hardwareprüfung: offen. ${results.nativeCheck.step}`, '');
   }
-  for (const trial of trials) lines.push(...trialSection(id, trial, results), '');
+  for (const trial of trials) lines.push(...trialSection(id, trial, results, events, recording), '');
+  if (results?.hidden) {
+    lines.push(`Verdeckter Prüfsatz: ${results.hidden.version}`);
+    lines.push(`Eingereichte Revision: ${results.submittedRevision ?? 'keine'}`);
+    lines.push(`Bewertung: ${results.hidden.eventId ?? 'ohne'} um ${results.hidden.evaluatedAt ?? 'ohne'}`);
+    for (const item of results.hidden.cases ?? []) lines.push(`- ${item.id}: ${item.verdict}`);
+    if (results.hidden.step) lines.push(`- Schritt: ${results.hidden.step}`);
+    lines.push('');
+  }
   if (replayLines.length) {
     lines.push('## Wiederholungen der Betreiber-CLI', '');
     for (const line of replayLines) lines.push(`- ${line}`);
@@ -491,7 +516,7 @@ export function renderChronik({ id, closedAt, recording, trials, results, replay
   return `${lines.join('\n')}\n`;
 }
 
-function trialSection(id, trial, results) {
+function trialSection(id, trial, results, events = [], recording = null) {
   const live = results?.cases?.find((item) => item.caseId === `${trial.trialId}#live`);
   const lines = [`## ${trial.requestId ?? trial.trialId} · ${trial.trialId} · ${trial.gesture ?? 'ohne Geste'}`];
   lines.push(`- Fenster: ${trial.status}`);
@@ -500,18 +525,42 @@ function trialSection(id, trial, results) {
   }
   for (const message of trial.messages ?? []) {
     const value = message.data?.presentValue;
+    const rawEvent = events.find((event) => (
+      event.kind === 'raw_message'
+      && event.trialId === trial.trialId
+      && event.result?.eventId === message.eventId
+    ));
     lines.push(`- Rohmeldung: Geräteereignis ${message.eventId ?? 'ohne'}, presentValue ${value ?? 'ohne'}, Cluster ${message.cluster ?? 'ohne'}`);
+    if (recording === 'testaufnahme' || message.timeKind === 'simuliert') {
+      lines.push(`- Gerätezeit (simuliert): ${message.deviceTime ?? message.receivedAt ?? 'ohne'}`);
+    }
+    if (rawEvent?.at) lines.push(`- Zustellzeit: ${rawEvent.at}`);
   }
-  lines.push(`- Revision bei der Ausgabe: ${trial.version ?? 'keine'}`);
-  lines.push(`- ${trial.line ?? 'Keine Geste.'}`);
+  const first = events.find((event) => event.kind === 'converter_output' && event.trialId === trial.trialId);
+  if (first) {
+    lines.push(`- Erste Live-Ausgabe: Ereignis ${first.eventId}, Revision ${first.version ?? 'keine'}, ${first.result?.line ?? trial.line ?? 'Keine Geste.'}`);
+  }
+  for (const event of events.filter((item) => item.kind === 'live_read' && item.trialId === trial.trialId)) {
+    const label = event.result?.stored ? 'Spätere Live-Ausgabe' : 'Live-Ausgabe ohne Ausführung';
+    lines.push(`- ${label}: Ereignis ${event.eventId}, Revision ${event.version ?? 'keine'}, ${event.result?.line ?? 'Keine Geste.'}`);
+  }
+  if (!first && !events.some((event) => event.kind === 'live_read' && event.trialId === trial.trialId)) {
+    lines.push(`- Revision bei der Ausgabe: ${trial.version ?? 'keine'}`);
+    lines.push(`- ${trial.line ?? 'Keine Geste.'}`);
+  }
   lines.push(`- Urteil: ${live?.verdict ?? 'offen'}`);
   if (live?.reason) lines.push(`- Grund: ${live.reason}`);
   for (const ref of live?.evidence ?? []) {
     lines.push(`- Beleg: ${ref.path}${ref.eventId ? `#${ref.eventId}` : ''}`);
   }
-  for (const replay of trial.replays ?? []) {
+  const replayEvents = events.filter((event) => event.kind === 'replay' && event.trialId === trial.trialId);
+  for (const [index, replay] of (trial.replays ?? []).entries()) {
     const replayCase = results?.cases?.find((item) => item.caseId === `${trial.trialId}#replay-${replay.version}`);
-    lines.push(`- Replay ${replay.version}: ${replay.line} Urteil: ${replayCase?.verdict ?? 'offen'}`);
+    const event = replayEvents[index];
+    const origin = replay.initialState
+      ? `, Ausgangszustand ${replay.initialState.state} convertCalls ${replay.initialState.convertCalls}, Instanz ${replay.instanceId ?? replay.initialState.instanceId}`
+      : '';
+    lines.push(`- Replay: Ereignis ${event?.eventId ?? 'ohne'}, Revision ${replay.version ?? 'keine'}${origin}, ${replay.line} Urteil: ${replayCase?.verdict ?? 'offen'}`);
   }
   lines.push(`- Laufbeleg: ${id}`);
   return lines;
@@ -531,11 +580,15 @@ export function writeCloseFiles(archive, id, closedAt) {
     : [];
   const chronik = renderChronik({
     id,
-    closedAt,
+    createdAt: located.manifest.createdAt ?? null,
+    createdAtOrigin: located.manifest.createdAtOrigin ?? null,
+    closedAt: located.manifest.closedAt ?? closedAt,
+    closedAtOrigin: located.manifest.closedAtOrigin ?? null,
     recording: located.manifest.recording,
     trials,
     results: { ...results, runStatus: located.manifest.status },
     replayLines,
+    events: readEvents(located.dir),
   });
   fs.writeFileSync(path.join(located.dir, 'chronik.md'), chronik);
   const report = state?.report ?? null;

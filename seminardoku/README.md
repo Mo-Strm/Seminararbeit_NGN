@@ -31,7 +31,7 @@ Docker Engine 28.4.0 und Home Assistant 2026.4.3 laufen. Der Laborbroker `ngn-la
 
 ## Nächste Etappe
 
-`node harness/lab.mjs agent --executor sdk` startet das Image `ngn-sdk-agent:1.5.5`. Die Kette von `cube-sdk-normal-4` steht in [2026-12-08_03](harness-bau/sitzungen/2026-12-08_03.md): Handlung `alpha`, Rohmeldung `k-alpha`, Revision `62e149790d38`, verdeckter Satz `demo-pruefsatz-2026-12-08` mit drei Treffern. Der nächste überprüfbare Schritt ist die festgeschriebene Prüfvorschrift und danach die native Würfelprüfung.
+`node harness/lab.mjs agent --executor sdk` startet das Image `ngn-sdk-agent:1.5.5`. Die Kette von `cube-sdk-normal-4` steht in [2026-12-08_03](harness-bau/sitzungen/2026-12-08_03.md). Die Modulinstanz dieser Revision ist in [2026-12-08_04](harness-bau/sitzungen/2026-12-08_04.md) an synthetischen Fenstern geprüft. Der ungewertete Hardwarepilot steht in [2026-12-08_05](harness-bau/sitzungen/2026-12-08_05.md). Der nächste überprüfbare Schritt ist dieser Pilot und danach die festgeschriebene Prüfvorschrift.
 
 ## Offen
 

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "submittedRevision": "912594d59d5d",
+  "hidden": {
+    "version": "demo-pruefsatz-2026-12-08",
+    "cases": [
+      {
+        "id": "h-alpha",
+        "expected": [
+          "alpha"
+        ],
+        "observed": [],
+        "verdict": "abweichung"
+      },
+      {
+        "id": "h-leer",
+        "expected": [],
+        "observed": [],
+        "verdict": "treffer"
+      },
+      {
+        "id": "h-wider",
+        "expected": [],
+        "observed": [],
+        "verdict": "treffer"
+      }
+    ],
+    "eventId": "e-0076",
+    "evaluatedAt": "2026-12-08T01:48:33.952Z"
+  }
+}

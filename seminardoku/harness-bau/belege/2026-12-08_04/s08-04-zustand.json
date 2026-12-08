@@ -1,0 +1,48 @@
+{
+  "revision": "62e149790d38",
+  "sourceRun": "cube-sdk-normal-4",
+  "version": "zustand-pruefsatz-2026-12-08",
+  "instance": {
+    "firstLiveCalls": 1,
+    "emptyDoesNotCall": true,
+    "secondWindowContinuesAt": 2,
+    "rereadReturnsStoredCall": 1,
+    "replayContinuesAt": 3,
+    "newProcessStartsAt": 1,
+    "hiddenSharedInstanceEndsAt": 2
+  },
+  "observed": {
+    "fenster-11": [
+      "alpha"
+    ],
+    "fenster-12": [],
+    "fenster-leer": [],
+    "fenster-11-zweitlesung": [
+      "alpha"
+    ],
+    "fenster-11-replay": []
+  },
+  "freshProcessEvent12": [
+    "alpha"
+  ],
+  "hidden": [
+    {
+      "id": "h-11",
+      "verdict": "treffer"
+    },
+    {
+      "id": "h-12",
+      "verdict": "abweichung"
+    }
+  ],
+  "verdicts": {
+    "fenster-11": "besteht",
+    "fenster-12": "scheitert",
+    "fenster-leer": "nicht aufgerufen",
+    "fenster-11-zweitlesung": "nicht erneut ausgeführt",
+    "fenster-11-replay": "scheitert",
+    "fenster-12-neuer-prozess": "besteht",
+    "h-11": "besteht",
+    "h-12": "scheitert"
+  }
+}

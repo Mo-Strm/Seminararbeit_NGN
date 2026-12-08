@@ -1,4 +1,5 @@
 import { spawnSync } from 'node:child_process';
+import { openVisibleConsole, shouldOpenVisibleConsole } from './visible-console.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -67,7 +68,8 @@ function createRun(args) {
   const task = flag(args, '--task');
   const root = flag(args, '--root');
   const archive = flag(args, '--archive');
-  const now = flag(args, '--now') ?? new Date().toISOString();
+  const suppliedNow = flag(args, '--now');
+  const now = suppliedNow ?? new Date().toISOString();
   const mark = flag(args, '--mark');
   if (!id || !task || !root || !archive) {
     process.stderr.write('FEHLT id, task, root oder archive\n');
@@ -85,6 +87,7 @@ function createRun(args) {
     task,
     status: 'open',
     createdAt: now,
+    createdAtOrigin: suppliedNow ? 'Betreiberuhr --now' : 'Hostuhr beim Anlegen',
     candidatePath: path.join(dir, 'candidate.mjs'),
   };
   if (mark) {
@@ -162,7 +165,8 @@ function replay(args) {
 function closeRun(args) {
   const id = flag(args, '--run');
   const archive = flag(args, '--archive');
-  const now = flag(args, '--now') ?? new Date().toISOString();
+  const suppliedNow = flag(args, '--now');
+  const now = suppliedNow ?? new Date().toISOString();
   const found = id && archive ? readManifest(archive, id) : null;
   if (!found) {
     process.stderr.write(`UNBEKANNT ${id ?? ''}\n`);
@@ -170,6 +174,7 @@ function closeRun(args) {
   }
   found.manifest.status = 'closed';
   found.manifest.closedAt = now;
+  found.manifest.closedAtOrigin = suppliedNow ? 'Betreiberuhr --now' : 'Hostuhr beim Abschluss';
   writeManifest(found, found.manifest);
   updateIndex(archive, {
     id,
@@ -310,6 +315,15 @@ async function agent(args) {
   if (!id || !task || !root || !archive || !budget || (source === 'scenario' && !scenario)) {
     process.stderr.write('FEHLT id, task, root, archive, budget oder scenario\n');
     process.exit(1);
+  }
+  if (shouldOpenVisibleConsole(process.env, process.platform, source)) {
+    openVisibleConsole({
+      cwd: process.cwd(),
+      execPath: process.execPath,
+      argv: process.argv.slice(1),
+    });
+    process.stdout.write('KONSOLE geoeffnet\n');
+    return;
   }
   let executorFn;
   if (executor === 'sdk') {

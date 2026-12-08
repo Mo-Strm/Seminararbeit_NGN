@@ -5,11 +5,15 @@ import { pathToFileURL } from 'node:url';
 const root = path.resolve(import.meta.dirname, '..');
 const image = 'node:22-bookworm';
 
-export function isolatedDockerArgs({ image: dockerImage, workerDir, candidatePath }) {
+export function isolatedDockerArgs({ image: dockerImage, workerDir, candidatePath, session = false, name = null }) {
   const worker = workerDir.replaceAll('\\', '/');
   const candidate = candidatePath.replaceAll('\\', '/');
+  const command = ['node', '/opt/runner/worker.mjs'];
+  if (session) command.push('--session');
+  command.push('/opt/runner/candidate.mjs');
   return [
     'run', '--rm', '-i',
+    ...(name ? ['--name', name] : []),
     '--network', 'none',
     '--user', 'node',
     '--read-only',
@@ -19,7 +23,7 @@ export function isolatedDockerArgs({ image: dockerImage, workerDir, candidatePat
     '-v', `${worker}/apply.mjs:/opt/runner/apply.mjs:ro`,
     '-v', `${candidate}:/opt/runner/candidate.mjs:ro`,
     dockerImage,
-    'node', '/opt/runner/worker.mjs', '/opt/runner/candidate.mjs',
+    ...command,
   ];
 }
 
