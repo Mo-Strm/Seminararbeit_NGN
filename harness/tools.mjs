@@ -17,8 +17,8 @@ function writeState(dir, state) {
   fs.writeFileSync(statePath(dir), `${JSON.stringify(state, null, 2)}\n`);
 }
 
-export function getTask(dir) {
-  const state = readState(dir);
+export function getTask(dir, stateDir = dir) {
+  const state = readState(stateDir);
   return {
     task: fs.readFileSync(path.join(dir, 'TASK.md'), 'utf8'),
     interface: fs.readFileSync(path.join(dir, 'API.md'), 'utf8'),
@@ -26,18 +26,18 @@ export function getTask(dir) {
   };
 }
 
-export function activateCandidate(dir, sourceText) {
-  const state = readState(dir);
+export function activateCandidate(dir, sourceText, stateDir = dir) {
+  const state = readState(stateDir);
   if (state.submitted) return { status: 'closed', activeVersion: state.activeVersion };
   const text = sourceText ?? fs.readFileSync(path.join(dir, 'candidate.mjs'), 'utf8');
   if (!/export function convert\s*\(/.test(text)) {
     return { status: 'error', activeVersion: state.activeVersion ?? null, message: 'Modulformat' };
   }
   const version = crypto.createHash('sha256').update(text).digest('hex').slice(0, 12);
-  fs.mkdirSync(path.join(dir, 'revisions'), { recursive: true });
-  fs.writeFileSync(path.join(dir, 'revisions', `${version}.mjs`), text);
+  fs.mkdirSync(path.join(stateDir, 'revisions'), { recursive: true });
+  fs.writeFileSync(path.join(stateDir, 'revisions', `${version}.mjs`), text);
   state.activeVersion = version;
-  writeState(dir, state);
+  writeState(stateDir, state);
   return { status: 'ready', version };
 }
 

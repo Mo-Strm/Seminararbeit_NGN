@@ -1,0 +1,8 @@
+{
+  "activeVersion": "bd442bc8c154",
+  "submitted": true,
+  "report": {
+    "description": "Automatischer Prüflauf ohne Modell.",
+    "limitations": "Kein SDK-Lauf und keine Hardware."
+  }
+}

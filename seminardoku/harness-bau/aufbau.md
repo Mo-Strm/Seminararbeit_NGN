@@ -48,3 +48,18 @@ Stand der Sitzung 2026-12-07_01. Geplante, noch nicht ausgeführte Schritte sind
 ## Geplant und ungetestet
 
 - Beitritt kurz öffnen, den Würfel anlernen und danach eine Bewegung einer Rohmeldung und einer getrennten Referenz zuordnen.
+
+## Auswertung, Softwaretest am 2026-12-08T00:27:34+01:00
+
+- `node harness/lab.mjs` bietet `runs`, `trace`, `diff`, `verify`, `evaluate` und `observe`.
+- Die Abnahme liegt in `seminardoku/versuche/cube-auswertung-test/`. Kennzeichnung `testaufnahme`, ungewertet. `npm test` bestand mit 12 Tests.
+- `cube-2026-12-07-1` bleibt der ungewertete Probelauf. Sein Manifest wurde dabei nicht geändert.
+- Eine native Hardwareprüfung der eingereichten Würfellösung ist nicht ausgeführt.
+
+## Versuchsagent im Container, Softwaretest am 2026-12-08
+
+- `node harness/lab.mjs agent` startet je Lauf einen Container `node:22-bookworm`. Der Arbeitsordner enthält `TASK.md`, `API.md` und `candidate.mjs`. Revisionen liegen im Archiv.
+- `cube-demo-kette` verbindet Handlung `alpha`, Rohmeldung `k-alpha`, Revision `7f2e26d3b5ab` und den verdeckten Satz `demo-pruefsatz-2026-12-08`. Kennzeichnung `testaufnahme`.
+- `cube-demo-sdk` ist offen: `CURSOR_API_KEY` fehlt und `@cursor/sdk` ist nicht installiert.
+- Ein Connect aus demselben Image erreicht `github.com` und `raw.githubusercontent.com`. Der Konverter-Runner bleibt ohne Netz.
+- `npm test` bestand mit 15 Tests. `cube-2026-12-07-1` wurde dabei nicht geändert.

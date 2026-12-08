@@ -1,0 +1,23 @@
+{
+  "run": "cube-demo-kette",
+  "executor": "fake",
+  "runtime": "container",
+  "recording": "testaufnahme",
+  "hardware": "nicht ausgeführt",
+  "gesture": "alpha",
+  "repetition": 1,
+  "trialId": "t-efb632a4",
+  "rawEvent": "e-0004",
+  "code": "k-alpha",
+  "cluster": "demoInput",
+  "outputEvent": "e-0011",
+  "revision": "7f2e26d3b5ab",
+  "output": ["alpha"],
+  "submittedRevision": "7f2e26d3b5ab",
+  "hiddenSet": "demo-pruefsatz-2026-12-08",
+  "hidden": {
+    "h-alpha": "treffer",
+    "h-leer": "treffer",
+    "h-wider": "treffer"
+  }
+}

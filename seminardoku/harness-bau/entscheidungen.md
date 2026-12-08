@@ -55,3 +55,19 @@
 - Erwogene Alternative: Jedes Gerät mit VID 0403 PID 6015 als Koordinator behandeln.
 - Auswirkung: `node infra/lab-status.mjs` erkennt den Stick an COM3. Der CH340 an COM9 bleibt getrennt. Der Docker-Pfad ist damit noch nicht offen.
 - Journal: [2026-12-07_02](sitzungen/2026-12-07_02.md)
+
+### D08 · 2026-12-08 · Auswertung an einer gekennzeichneten Testaufnahme
+
+- Entscheidung: Die Betreiberbefehle werden an `cube-auswertung-test` abgenommen. Diese Aufnahme ist synthetisch, ungewertet und ersetzt den Probelauf `cube-2026-12-07-1` nicht.
+- Begründung: Ein frischer Analyseweg braucht zwei bekannte Codeversionen, eine Rohmeldung und ein leeres Fenster. Am Probelauf fehlt diese abgeschlossene Belegkette, und sein Manifest soll unverändert bleiben.
+- Erwogene Alternative: Dieselben Befehle nachträglich auf `cube-2026-12-07-1` auszuführen.
+- Auswirkung: `presentValue` 131 in dieser Aufnahme ist keine neue Würfelmessung. Die native Hardwareprüfung bleibt offen.
+- Journal: [2026-12-08_01](sitzungen/2026-12-08_01.md)
+
+### D09 · 2026-12-08 · Frischer Versuchsagent über den Containerbefehl
+
+- Entscheidung: Ein neuer Würfellauf startet mit `node harness/lab.mjs agent` in einem eigenen Container. Auftrag, SDK-Speicher und Archiv sind drei Orte. Die Abnahme ohne Würfel nutzt den Szenarioplayer und den verdeckten Satz `demo-pruefsatz-2026-12-08`.
+- Begründung: Ein Chat im Betreiberordner liest Bauplan, Protokolle und die bekannte Schüttelzuordnung. Der Container bekommt diese Pfade nicht als Mount.
+- Erwogene Alternative: Weiter nur ein neues Cursor-Fenster auf dem Laufordner zu öffnen.
+- Auswirkung: `cube-demo-kette` ist ein synthetischer Lauf mit `executor: fake`. Drei SDK-Sitzungen bleiben offen, bis Schlüssel und Paket vorhanden sind. `github.com` ist aus dem Image erreichbar und zählt als offene Grenze. `cube-2026-12-07-1` bleibt der ungewertete Probelauf.
+- Journal: [2026-12-08_02](sitzungen/2026-12-08_02.md)

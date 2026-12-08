@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "runId": "cube-auswertung-test",
+  "from": "05e76787d794",
+  "to": "a2a310e30939",
+  "changes": [
+    {
+      "type": "removed",
+      "line": 3,
+      "text": "  return { action: \"shake\" };"
+    },
+    {
+      "type": "added",
+      "line": 3,
+      "text": "  if (message.data?.presentValue !== 0) return;"
+    },
+    {
+      "type": "removed",
+      "line": 4,
+      "text": "}"
+    },
+    {
+      "type": "added",
+      "line": 4,
+      "text": "  return { action: \"shake\" };"
+    },
+    {
+      "type": "removed",
+      "line": 5,
+      "text": ""
+    },
+    {
+      "type": "added",
+      "line": 5,
+      "text": "}"
+    },
+    {
+      "type": "added",
+      "line": 6,
+      "text": ""
+    }
+  ],
+  "executed": [
+    {
+      "version": "05e76787d794",
+      "trialId": "t-17e23c56",
+      "kind": "live",
+      "caseId": "t-17e23c56#live"
+    },
+    {
+      "version": "a2a310e30939",
+      "trialId": "t-17e23c56",
+      "kind": "replay",
+      "caseId": "t-17e23c56#replay-a2a310e30939"
+    }
+  ]
+}

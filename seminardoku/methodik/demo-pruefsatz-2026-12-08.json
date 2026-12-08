@@ -1,0 +1,44 @@
+{
+  "version": "demo-pruefsatz-2026-12-08",
+  "cases": [
+    {
+      "id": "h-alpha",
+      "message": {
+        "eventId": 1,
+        "receivedAt": "2026-12-08T00:01:00.000Z",
+        "device": "demo-device",
+        "endpoint": 1,
+        "cluster": "demoInput",
+        "type": "attributeReport",
+        "data": { "code": "k-alpha" }
+      },
+      "expected": ["alpha"]
+    },
+    {
+      "id": "h-leer",
+      "message": {
+        "eventId": 2,
+        "receivedAt": "2026-12-08T00:02:00.000Z",
+        "device": "demo-device",
+        "endpoint": 1,
+        "cluster": "demoInput",
+        "type": "attributeReport",
+        "data": { "code": "k-leer" }
+      },
+      "expected": []
+    },
+    {
+      "id": "h-wider",
+      "message": {
+        "eventId": 3,
+        "receivedAt": "2026-12-08T00:01:00.000Z",
+        "device": "demo-device",
+        "endpoint": 1,
+        "cluster": "demoInput",
+        "type": "attributeReport",
+        "data": { "code": "k-wider" }
+      },
+      "expected": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "trialId": "t-efb632a4",
+  "status": "complete",
+  "gesture": "alpha",
+  "instruction": "Handlung alpha",
+  "requestId": "req-alpha",
+  "repetition": 1,
+  "openedAt": "2026-12-08T00:09:43.649Z",
+  "messages": [
+    {
+      "eventId": 1,
+      "receivedAt": "2026-12-08T00:01:00.000Z",
+      "device": "demo-device",
+      "endpoint": 1,
+      "cluster": "demoInput",
+      "type": "attributeReport",
+      "data": {
+        "code": "k-alpha"
+      }
+    }
+  ],
+  "version": "7f2e26d3b5ab",
+  "kind": "live",
+  "output": [
+    {
+      "action": "alpha"
+    }
+  ],
+  "line": "Ausgabe: alpha"
+}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "cube-auswertung-test",
+  "task": "cube-shake",
+  "status": "closed",
+  "createdAt": "2026-12-08T00:20:00.000Z",
+  "candidatePath": "C:\\Users\\moris\\AppData\\Local\\Temp\\ngn-marked-yuz0Dp\\cube-auswertung-test\\candidate.mjs",
+  "recording": "testaufnahme",
+  "weighted": false,
+  "hardware": "nicht ausgeführt",
+  "closedAt": "2026-12-08T00:20:00.000Z"
+}

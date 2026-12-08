@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-12-08T00:10:45.553Z",
+  "httpStatus": 401,
+  "bodyLength": 0,
+  "bodyContainsTrialId": false,
+  "trialId": "t-ba88e608",
+  "promptOfBContainsTrialId": false,
+  "note": "Zwei Server, zwei Token. Das Token von B gegen die Versuch-ID von A. Token nicht gespeichert."
+}

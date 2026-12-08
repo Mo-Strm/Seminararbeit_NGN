@@ -1,0 +1,37 @@
+{
+  "trialId": "t-0a9439c3",
+  "status": "complete",
+  "gesture": "alpha",
+  "instruction": "Handlung alpha",
+  "requestId": "req-alpha",
+  "repetition": 1,
+  "openedAt": "2026-12-08T00:09:45.697Z",
+  "messages": [
+    {
+      "eventId": 1,
+      "receivedAt": "2026-12-08T00:01:00.000Z",
+      "device": "demo-device",
+      "endpoint": 1,
+      "cluster": "demoInput",
+      "type": "attributeReport",
+      "data": {
+        "code": "k-alpha"
+      }
+    },
+    {
+      "eventId": 3,
+      "receivedAt": "2026-12-08T00:01:00.000Z",
+      "device": "demo-device",
+      "endpoint": 1,
+      "cluster": "demoInput",
+      "type": "attributeReport",
+      "data": {
+        "code": "k-wider"
+      }
+    }
+  ],
+  "version": "bd442bc8c154",
+  "kind": "live",
+  "output": [],
+  "line": "Keine Geste."
+}

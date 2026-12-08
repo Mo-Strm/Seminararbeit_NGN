@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "runId": "cube-auswertung-test",
+  "recording": "testaufnahme",
+  "trialId": "t-463821a7",
+  "requestId": "rest-leer",
+  "gesture": "rest",
+  "windowStatus": "empty",
+  "kind": "live",
+  "version": null,
+  "rawMessages": [],
+  "output": [],
+  "line": "Keine Geste.",
+  "verdict": "leer",
+  "reason": "keine Rohmeldung",
+  "evidence": [
+    {
+      "path": "cube-auswertung-test/trials/t-463821a7.json"
+    }
+  ],
+  "sequence": [
+    {
+      "eventId": "e-0015",
+      "at": "2026-12-07T23:26:24.728Z",
+      "actor": "agent",
+      "kind": "tool_request",
+      "tool": "request_gesture",
+      "requestId": "rest-leer",
+      "trialId": null,
+      "version": null
+    },
+    {
+      "eventId": "e-0016",
+      "at": "2026-12-07T23:26:24.730Z",
+      "actor": "agent",
+      "kind": "tool_result",
+      "tool": "request_gesture",
+      "requestId": "rest-leer",
+      "trialId": "t-463821a7",
+      "version": null
+    },
+    {
+      "eventId": "e-0019",
+      "at": "2026-12-08T00:20:00.000Z",
+      "actor": "operator",
+      "kind": "operator_observation",
+      "tool": null,
+      "requestId": "rest-leer",
+      "trialId": "t-463821a7",
+      "version": null
+    }
+  ],
+  "replays": []
+}

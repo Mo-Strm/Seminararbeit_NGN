@@ -1,0 +1,90 @@
+
+> test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# [{"host":"github.com","connected":true,"lumiSource":true},{"host":"raw.githubusercontent.com","connected":true,"lumiSource":false}]
+# Subtest: tests\\agent-boundary.test.mjs
+ok 1 - tests\\agent-boundary.test.mjs
+  ---
+  duration_ms: 1619.2367
+  ...
+# Subtest: tests\\agent-session.test.mjs
+ok 2 - tests\\agent-session.test.mjs
+  ---
+  duration_ms: 380.7076
+  ...
+# Subtest: tests\\isolated-runner.test.mjs
+ok 3 - tests\\isolated-runner.test.mjs
+  ---
+  duration_ms: 1327.8465
+  ...
+# Subtest: tests\\lab-config.test.mjs
+ok 4 - tests\\lab-config.test.mjs
+  ---
+  duration_ms: 302.2751
+  ...
+# Subtest: tests\\lab-runs.test.mjs
+ok 5 - tests\\lab-runs.test.mjs
+  ---
+  duration_ms: 1183.9616
+  ...
+# Subtest: tests\\lab-tools.test.mjs
+ok 6 - tests\\lab-tools.test.mjs
+  ---
+  duration_ms: 105.6487
+  ...
+# Subtest: tests\\mcp-server.test.mjs
+ok 7 - tests\\mcp-server.test.mjs
+  ---
+  duration_ms: 253.7311
+  ...
+# Subtest: tests\\operator-eval.test.mjs
+ok 8 - tests\\operator-eval.test.mjs
+  ---
+  duration_ms: 1731.7723
+  ...
+# Subtest: tests\\operator-line.test.mjs
+ok 9 - tests\\operator-line.test.mjs
+  ---
+  duration_ms: 128.3657
+  ...
+# Subtest: tests\\raw-capture.test.mjs
+ok 10 - tests\\raw-capture.test.mjs
+  ---
+  duration_ms: 67.393
+  ...
+# Subtest: tests\\raw-window.test.mjs
+ok 11 - tests\\raw-window.test.mjs
+  ---
+  duration_ms: 268.1951
+  ...
+# Subtest: tests\\runner.test.mjs
+ok 12 - tests\\runner.test.mjs
+  ---
+  duration_ms: 71.9611
+  ...
+# Subtest: tests\\scenario-player.test.mjs
+ok 13 - tests\\scenario-player.test.mjs
+  ---
+  duration_ms: 69.9762
+  ...
+# Subtest: tests\\serial-status.test.mjs
+ok 14 - tests\\serial-status.test.mjs
+  ---
+  duration_ms: 562.5826
+  ...
+# Subtest: tests\\step0-index.test.mjs
+ok 15 - tests\\step0-index.test.mjs
+  ---
+  duration_ms: 70.9178
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1782.5735

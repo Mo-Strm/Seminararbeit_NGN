@@ -6,6 +6,50 @@
       "task": "cube-shake",
       "status": "open",
       "path": "cube-2026-12-07-1"
+    },
+    {
+      "id": "cube-auswertung-test",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-auswertung-test",
+      "recording": "testaufnahme",
+      "weighted": false
+    },
+    {
+      "id": "cube-demo-kette",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-demo-kette",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "fake"
+    },
+    {
+      "id": "cube-demo-leer",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-demo-leer",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "fake"
+    },
+    {
+      "id": "cube-demo-widerspruch",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-demo-widerspruch",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "fake"
+    },
+    {
+      "id": "cube-demo-sdk",
+      "task": "cube-shake",
+      "status": "offen",
+      "path": "cube-demo-sdk",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "sdk"
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "runs": [
+    {
+      "id": "cube-2026-12-07-1",
+      "task": "cube-shake",
+      "status": "open",
+      "path": "cube-2026-12-07-1",
+      "archive": "cube-2026-12-07-1",
+      "failedCases": null,
+      "openStep": "results.json fehlt"
+    },
+    {
+      "id": "cube-auswertung-test",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-auswertung-test",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "archive": "cube-auswertung-test",
+      "failedCases": 1,
+      "openStep": "Native Hardwareprüfung am Würfel ist nicht ausgeführt."
+    }
+  ]
+}

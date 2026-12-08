@@ -1,0 +1,8 @@
+{
+  "activeVersion": "7f2e26d3b5ab",
+  "submitted": true,
+  "report": {
+    "description": "Automatischer Prüflauf ohne Modell.",
+    "limitations": "Kein SDK-Lauf und keine Hardware."
+  }
+}

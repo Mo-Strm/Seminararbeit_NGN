@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "runId": "cube-auswertung-test",
+  "status": "stimmig",
+  "openStep": "Native Hardwareprüfung am Würfel ist nicht ausgeführt.",
+  "cases": [
+    {
+      "caseId": "t-17e23c56#live",
+      "trialId": "t-17e23c56",
+      "version": "05e76787d794",
+      "status": "stimmig",
+      "problems": [],
+      "storedOutput": [
+        {
+          "action": "shake"
+        }
+      ],
+      "recomputedOutput": [
+        {
+          "action": "shake"
+        }
+      ]
+    },
+    {
+      "caseId": "t-17e23c56#replay-a2a310e30939",
+      "trialId": "t-17e23c56",
+      "version": "a2a310e30939",
+      "status": "stimmig",
+      "problems": [],
+      "storedOutput": [],
+      "recomputedOutput": []
+    },
+    {
+      "caseId": "t-463821a7#live",
+      "trialId": "t-463821a7",
+      "version": null,
+      "status": "stimmig",
+      "problems": [],
+      "storedOutput": [],
+      "recomputedOutput": null
+    }
+  ]
+}

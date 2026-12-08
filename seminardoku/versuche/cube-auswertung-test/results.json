@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "runId": "cube-auswertung-test",
+  "evaluatedAt": "2026-12-08T00:20:00.000Z",
+  "recording": "testaufnahme",
+  "weighted": false,
+  "submittedRevision": "a2a310e30939",
+  "counts": {
+    "treffer": 1,
+    "auslassung": 0,
+    "fehlalarm": 1,
+    "duplikat": 0,
+    "leer": 1,
+    "ausstehend": 0
+  },
+  "nativeCheck": {
+    "status": "offen",
+    "step": "Native Hardwareprüfung am Würfel ist nicht ausgeführt."
+  },
+  "cases": [
+    {
+      "schemaVersion": 1,
+      "runId": "cube-auswertung-test",
+      "caseId": "t-17e23c56#live",
+      "trialId": "t-17e23c56",
+      "requestId": "flip-falsch",
+      "originTrialId": null,
+      "kind": "live",
+      "gesture": "flip90",
+      "status": "bewertet",
+      "verdict": "fehlalarm",
+      "reason": null,
+      "expected": [],
+      "observed": [
+        "shake"
+      ],
+      "output": [
+        {
+          "action": "shake"
+        }
+      ],
+      "line": "Ausgabe: shake",
+      "version": "05e76787d794",
+      "evidence": [
+        {
+          "path": "cube-auswertung-test/trials/t-17e23c56.json"
+        },
+        {
+          "path": "cube-auswertung-test/events.jsonl",
+          "eventId": "e-0007"
+        },
+        {
+          "path": "cube-auswertung-test/events.jsonl",
+          "eventId": "e-0008"
+        },
+        {
+          "path": "cube-auswertung-test/revisions/05e76787d794.mjs"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "cube-auswertung-test",
+      "caseId": "t-17e23c56#replay-a2a310e30939",
+      "trialId": "t-17e23c56",
+      "requestId": "flip-falsch",
+      "originTrialId": "t-17e23c56",
+      "kind": "replay",
+      "gesture": "flip90",
+      "status": "bewertet",
+      "verdict": "treffer",
+      "reason": null,
+      "expected": [],
+      "observed": [],
+      "output": [],
+      "line": "Keine Geste.",
+      "version": "a2a310e30939",
+      "evidence": [
+        {
+          "path": "cube-auswertung-test/trials/t-17e23c56.json"
+        },
+        {
+          "path": "cube-auswertung-test/events.jsonl",
+          "eventId": "e-0013"
+        },
+        {
+          "path": "cube-auswertung-test/revisions/a2a310e30939.mjs"
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "runId": "cube-auswertung-test",
+      "caseId": "t-463821a7#live",
+      "trialId": "t-463821a7",
+      "requestId": "rest-leer",
+      "originTrialId": null,
+      "kind": "live",
+      "gesture": "rest",
+      "status": "leer",
+      "verdict": "leer",
+      "reason": "keine Rohmeldung",
+      "expected": [],
+      "observed": [],
+      "output": [],
+      "line": "Keine Geste.",
+      "version": null,
+      "evidence": [
+        {
+          "path": "cube-auswertung-test/trials/t-463821a7.json"
+        }
+      ]
+    }
+  ]
+}

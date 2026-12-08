@@ -1,0 +1,39 @@
+{
+  "trialId": "t-17e23c56",
+  "status": "complete",
+  "gesture": "flip90",
+  "instruction": "einmal 90 Grad kippen",
+  "requestId": "flip-falsch",
+  "openedAt": "2026-12-07T23:26:24.663Z",
+  "messages": [
+    {
+      "eventId": 1,
+      "receivedAt": "2026-12-07T23:27:24.663Z",
+      "device": "0x00158d00057b0012",
+      "endpoint": 2,
+      "cluster": "genMultistateInput",
+      "type": "attributeReport",
+      "data": {
+        "presentValue": 131
+      }
+    }
+  ],
+  "version": "05e76787d794",
+  "kind": "live",
+  "output": [
+    {
+      "action": "shake"
+    }
+  ],
+  "line": "Ausgabe: shake",
+  "replays": [
+    {
+      "at": "2026-12-07T23:26:24.714Z",
+      "version": "a2a310e30939",
+      "output": [],
+      "line": "Keine Geste.",
+      "source": "replay",
+      "originTrialId": "t-17e23c56"
+    }
+  ]
+}

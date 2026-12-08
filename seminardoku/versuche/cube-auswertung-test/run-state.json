@@ -1,0 +1,8 @@
+{
+  "activeVersion": "a2a310e30939",
+  "submitted": true,
+  "report": {
+    "description": "Testaufnahme mit zwei Versionen. Die erste meldet jede Multistate-Meldung als shake.",
+    "limitations": "Keine physische Bewegung. Das zweite Fenster enthält keine Rohmeldung."
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "cube-demo-sdk",
+  "task": "cube-shake",
+  "status": "offen",
+  "createdAt": "2026-12-08T01:23:00.000Z",
+  "recording": "testaufnahme",
+  "hardware": "nicht ausgeführt",
+  "weighted": false,
+  "executor": "sdk",
+  "model": "composer-2.5",
+  "sdkVersion": null,
+  "openStep": "CURSOR_API_KEY fehlt; Paket @cursor/sdk ist nicht installiert",
+  "scenariosNotStarted": [
+    "demo-normal",
+    "demo-empty",
+    "demo-contradiction"
+  ]
+}

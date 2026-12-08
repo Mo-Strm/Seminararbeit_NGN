@@ -1,0 +1,11 @@
+{
+  "image": "node:22-bookworm",
+  "imageDigest": "sha256:b501c082306a4f528bc4038cbf2fbb58095d583d0419a259b2114b5ac53d12e9",
+  "observedIn": "tests/agent-boundary.test.mjs",
+  "targets": [
+    { "host": "github.com", "connected": true, "classification": "offen", "lumiSource": "https://github.com/Koenkk/zigbee-herdsman-converters/blob/master/src/devices/lumi.ts" },
+    { "host": "raw.githubusercontent.com", "connected": true, "classification": "offen" }
+  ],
+  "allowed": ["mcp-host"],
+  "note": "Erreichbarkeit über die MCP- und Cursor-API-Hosts hinaus ist eine offene Grenze."
+}

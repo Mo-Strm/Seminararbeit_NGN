@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "runId": "cube-auswertung-test",
+  "recording": "testaufnahme",
+  "trialId": "t-17e23c56",
+  "requestId": "flip-falsch",
+  "gesture": "flip90",
+  "windowStatus": "complete",
+  "kind": "live",
+  "version": "05e76787d794",
+  "rawMessages": [
+    {
+      "logEventId": "e-0007",
+      "deviceEventId": 1,
+      "receivedAt": "2026-12-07T23:27:24.663Z",
+      "cluster": "genMultistateInput",
+      "presentValue": 131
+    }
+  ],
+  "output": [
+    {
+      "action": "shake"
+    }
+  ],
+  "line": "Ausgabe: shake",
+  "verdict": "fehlalarm",
+  "reason": null,
+  "evidence": [
+    {
+      "path": "cube-auswertung-test/trials/t-17e23c56.json"
+    },
+    {
+      "path": "cube-auswertung-test/events.jsonl",
+      "eventId": "e-0007"
+    },
+    {
+      "path": "cube-auswertung-test/events.jsonl",
+      "eventId": "e-0008"
+    },
+    {
+      "path": "cube-auswertung-test/revisions/05e76787d794.mjs"
+    }
+  ],
+  "sequence": [
+    {
+      "eventId": "e-0004",
+      "at": "2026-12-07T23:26:24.662Z",
+      "actor": "agent",
+      "kind": "tool_request",
+      "tool": "request_gesture",
+      "requestId": "flip-falsch",
+      "trialId": null,
+      "version": null
+    },
+    {
+      "eventId": "e-0005",
+      "at": "2026-12-07T23:26:24.664Z",
+      "actor": "agent",
+      "kind": "tool_result",
+      "tool": "request_gesture",
+      "requestId": "flip-falsch",
+      "trialId": "t-17e23c56",
+      "version": null
+    },
+    {
+      "eventId": "e-0006",
+      "at": "2026-12-07T23:26:24.676Z",
+      "actor": "agent",
+      "kind": "tool_request",
+      "tool": "read_trial",
+      "requestId": "rpc-read_trial",
+      "trialId": "t-17e23c56",
+      "version": null
+    },
+    {
+      "eventId": "e-0007",
+      "at": "2026-12-07T23:26:24.678Z",
+      "actor": "harness",
+      "kind": "raw_message",
+      "tool": null,
+      "requestId": "flip-falsch",
+      "trialId": "t-17e23c56",
+      "version": null
+    },
+    {
+      "eventId": "e-0008",
+      "at": "2026-12-07T23:26:24.683Z",
+      "actor": "harness",
+      "kind": "converter_output",
+      "tool": null,
+      "requestId": "flip-falsch",
+      "trialId": "t-17e23c56",
+      "version": "05e76787d794"
+    },
+    {
+      "eventId": "e-0009",
+      "at": "2026-12-07T23:26:24.684Z",
+      "actor": "agent",
+      "kind": "tool_result",
+      "tool": "read_trial",
+      "requestId": "rpc-read_trial",
+      "trialId": "t-17e23c56",
+      "version": "05e76787d794"
+    },
+    {
+      "eventId": "e-0012",
+      "at": "2026-12-07T23:26:24.710Z",
+      "actor": "agent",
+      "kind": "tool_request",
+      "tool": "replay_trial",
+      "requestId": "rpc-replay_trial",
+      "trialId": "t-17e23c56",
+      "version": null
+    },
+    {
+      "eventId": "e-0013",
+      "at": "2026-12-07T23:26:24.715Z",
+      "actor": "agent",
+      "kind": "replay",
+      "tool": "replay_trial",
+      "requestId": "flip-falsch",
+      "trialId": "t-17e23c56",
+      "version": "a2a310e30939"
+    },
+    {
+      "eventId": "e-0014",
+      "at": "2026-12-07T23:26:24.716Z",
+      "actor": "agent",
+      "kind": "tool_result",
+      "tool": "replay_trial",
+      "requestId": "rpc-replay_trial",
+      "trialId": "t-17e23c56",
+      "version": "a2a310e30939"
+    }
+  ],
+  "replays": [
+    {
+      "kind": "replay",
+      "version": "a2a310e30939",
+      "output": [],
+      "line": "Keine Geste.",
+      "verdict": "treffer"
+    }
+  ]
+}

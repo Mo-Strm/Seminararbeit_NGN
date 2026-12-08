@@ -1,0 +1,17 @@
+{
+  "trialId": "t-463821a7",
+  "status": "empty",
+  "gesture": "rest",
+  "instruction": "Würfel liegen lassen",
+  "requestId": "rest-leer",
+  "openedAt": "2026-12-07T23:26:24.729Z",
+  "messages": [],
+  "output": [],
+  "line": "Keine Geste.",
+  "version": null,
+  "observation": {
+    "at": "2026-12-08T00:20:00.000Z",
+    "executed": "keine",
+    "note": "Fenster ohne Rohmeldung"
+  }
+}

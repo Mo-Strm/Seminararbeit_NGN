@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { appendEvent, syncRun } from './journal.mjs';
 import {
   activateCandidate,
   getTask,
@@ -13,6 +14,8 @@ import {
   eventsForWindow,
   readRawEventsFromLog,
 } from './raw-log.mjs';
+import { operatorLine } from '../runner/operator-line.mjs';
+import { playScenario } from './scenario.mjs';
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
@@ -40,20 +43,41 @@ function writeTrial(runDir, trial) {
   fs.writeFileSync(trialPath(runDir, trial.trialId), `${JSON.stringify(trial, null, 2)}\n`);
 }
 
-function requestGesture(runDir, input) {
+function requestGesture(ctx, input) {
+  const { runDir } = ctx;
   const existing = listTrials(runDir).find((trial) => trial.requestId === input.requestId);
-  if (existing) return { trialId: existing.trialId, status: existing.status };
+  if (existing) {
+    return { trialId: existing.trialId, status: existing.status, repetition: existing.repetition ?? null };
+  }
+  const repetition = listTrials(runDir).filter((trial) => trial.gesture === input.gesture).length + 1;
   const trial = {
     trialId: `t-${crypto.randomBytes(4).toString('hex')}`,
     status: 'pending',
     gesture: input.gesture,
     instruction: input.instruction,
     requestId: input.requestId,
+    repetition,
     openedAt: new Date().toISOString(),
     messages: [],
   };
+  if (ctx.scenarioId) {
+    const played = playScenario(ctx.scenarioId, input.gesture, repetition);
+    if (played.status === 'error') return { status: 'error', message: played.message };
+    trial.status = played.status;
+    trial.messages = played.messages;
+    for (const message of played.messages) {
+      appendEvent(runDir, {
+        runId: ctx.runId,
+        actor: 'harness',
+        kind: 'raw_message',
+        trialId: trial.trialId,
+        requestId: trial.requestId,
+        result: message,
+      });
+    }
+  }
   writeTrial(runDir, trial);
-  return { trialId: trial.trialId, status: 'pending' };
+  return { trialId: trial.trialId, status: trial.status, repetition };
 }
 
 async function loadConvert(runDir, version) {
@@ -62,7 +86,8 @@ async function loadConvert(runDir, version) {
   return loaded.convert;
 }
 
-async function readTrial(runDir, trialId, logFile) {
+async function readTrial(ctx, trialId, logFile) {
+  const { runDir } = ctx;
   const file = trialPath(runDir, trialId);
   if (!fs.existsSync(file)) return { status: 'error', message: 'unbekannt' };
   const trial = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -71,6 +96,16 @@ async function readTrial(runDir, trialId, logFile) {
     const fresh = eventsForWindow(readRawEventsFromLog(fs.readFileSync(logFile, 'utf8')), trial.openedAt)
       .filter((event) => !known.has(event.eventId));
     if (fresh.length > 0) {
+      for (const message of fresh) {
+        appendEvent(runDir, {
+          runId: ctx.runId,
+          actor: 'harness',
+          kind: 'raw_message',
+          trialId: trial.trialId,
+          requestId: trial.requestId ?? null,
+          result: message,
+        });
+      }
       trial.messages.push(...fresh);
       trial.status = 'complete';
       writeTrial(runDir, trial);
@@ -80,19 +115,37 @@ async function readTrial(runDir, trialId, logFile) {
     return { trialId: trial.trialId, status: trial.status, messages: [], output: [], line: 'Keine Geste.' };
   }
   if (!trial.output) {
-    const version = getTask(runDir).activeVersion;
-    const convert = version ? await loadConvert(runDir, version) : () => undefined;
+    const version = getTask(ctx.workDir ?? runDir, runDir).activeVersion;
+    if (!version) {
+      return {
+        trialId: trial.trialId,
+        status: 'complete',
+        messages: trial.messages,
+        output: [],
+        line: 'Keine Geste.',
+        version: null,
+      };
+    }
+    const convert = await loadConvert(runDir, version);
     const output = [];
     for (const message of trial.messages) {
       const part = await replayMessage({ version, message, convert });
       output.push(...part.output);
     }
+    trial.version = version;
+    trial.kind = 'live';
     trial.output = output;
-    trial.line = output.length ? output.map((item) => item.action ?? 'ohne Aktion').join(', ') : 'Keine Geste.';
-    if (trial.line !== 'Keine Geste.' && !trial.line.startsWith('Ausgabe:')) {
-      trial.line = `Ausgabe: ${trial.line}`;
-    }
+    trial.line = operatorLine(output);
     writeTrial(runDir, trial);
+    appendEvent(runDir, {
+      runId: ctx.runId,
+      actor: 'harness',
+      kind: 'converter_output',
+      trialId: trial.trialId,
+      requestId: trial.requestId ?? null,
+      version,
+      result: { output, line: trial.line },
+    });
   }
   return {
     trialId: trial.trialId,
@@ -100,31 +153,54 @@ async function readTrial(runDir, trialId, logFile) {
     messages: trial.messages,
     output: trial.output,
     line: trial.line,
+    version: trial.version ?? null,
   };
 }
 
-async function replayTrial(runDir, trialId) {
+async function replayTrial(ctx, trialId) {
+  const { runDir } = ctx;
   const trial = JSON.parse(fs.readFileSync(trialPath(runDir, trialId), 'utf8'));
   if (trial.status !== 'complete') return { status: 'error', message: 'Versuch nicht abgeschlossen' };
-  const version = getTask(runDir).activeVersion;
+  const version = getTask(ctx.workDir ?? runDir, runDir).activeVersion;
+  if (!version) return { status: 'error', message: 'keine Version' };
   const convert = await loadConvert(runDir, version);
   const output = [];
-  let line = 'Keine Geste.';
   for (const message of trial.messages) {
     const part = await replayMessage({ version, message, convert });
     output.push(...part.output);
-    line = part.line;
   }
-  if (output.length === 0) line = 'Keine Geste.';
-  return { source: 'replay', version, output, line };
+  const line = operatorLine(output);
+  const replay = {
+    at: new Date().toISOString(),
+    version,
+    output,
+    line,
+    source: 'replay',
+    originTrialId: trial.trialId,
+  };
+  trial.replays = [...(trial.replays ?? []), replay];
+  writeTrial(runDir, trial);
+  appendEvent(runDir, {
+    runId: ctx.runId,
+    actor: 'agent',
+    kind: 'replay',
+    tool: 'replay_trial',
+    trialId: trial.trialId,
+    requestId: trial.requestId ?? null,
+    version,
+    result: { output, line, originTrialId: trial.trialId },
+  });
+  return { source: 'replay', version, output, line, trialId: trial.trialId, originTrialId: trial.trialId };
 }
 
-async function callTool(runDir, name, arguments_, logFile) {
-  if (name === 'get_task') return getTask(runDir);
-  if (name === 'activate_candidate') return activateCandidate(runDir);
-  if (name === 'request_gesture') return requestGesture(runDir, arguments_);
-  if (name === 'read_trial') return readTrial(runDir, arguments_.trialId, logFile);
-  if (name === 'replay_trial') return replayTrial(runDir, arguments_.trialId);
+async function callTool(ctx, name, arguments_, logFile) {
+  const { runDir } = ctx;
+  const workDir = ctx.workDir ?? runDir;
+  if (name === 'get_task') return getTask(workDir, runDir);
+  if (name === 'activate_candidate') return activateCandidate(workDir, undefined, runDir);
+  if (name === 'request_gesture') return requestGesture(ctx, arguments_);
+  if (name === 'read_trial') return readTrial(ctx, arguments_.trialId, logFile);
+  if (name === 'replay_trial') return replayTrial(ctx, arguments_.trialId);
   if (name === 'submit_candidate') return submitCandidate(runDir, arguments_);
   return { status: 'error', message: `unbekanntes Werkzeug ${name}` };
 }
@@ -142,7 +218,30 @@ function writeMcpConfig(runDir, port, token) {
   }, null, 2)}\n`);
 }
 
-export function createLabMcpServer({ runDir, token, logFile }) {
+function readRunId(runDir) {
+  const manifestPath = path.join(runDir, 'manifest.json');
+  if (!fs.existsSync(manifestPath)) return null;
+  return JSON.parse(fs.readFileSync(manifestPath, 'utf8')).id ?? null;
+}
+
+export function createLabMcpServer({
+  runDir,
+  token,
+  logFile,
+  archiveDir = null,
+  runId = null,
+  workDir = null,
+  scenarioId = null,
+  exposeConfig = true,
+}) {
+  const ctx = {
+    runDir,
+    workDir: workDir ?? runDir,
+    archiveDir,
+    runId: runId ?? readRunId(runDir),
+    scenarioId,
+    exposeConfig,
+  };
   const sessions = new Set();
   const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && new URL(req.url, 'http://127.0.0.1').pathname === '/mcp') {
@@ -173,7 +272,7 @@ export function createLabMcpServer({ runDir, token, logFile }) {
       const session = crypto.randomUUID();
       sessions.add(session);
       const port = server.address().port;
-      writeMcpConfig(runDir, port, token);
+      if (exposeConfig) writeMcpConfig(runDir, port, token);
       res.writeHead(200, { 'content-type': 'application/json', 'mcp-session-id': session });
       res.end(JSON.stringify({
         jsonrpc: '2.0',
@@ -251,7 +350,30 @@ export function createLabMcpServer({ runDir, token, logFile }) {
       return;
     }
     if (message.method === 'tools/call') {
-      const value = await callTool(runDir, message.params.name, message.params.arguments ?? {}, logFile);
+      const arguments_ = message.params.arguments ?? {};
+      const requestId = arguments_.requestId ?? `rpc-${message.id}`;
+      appendEvent(runDir, {
+        runId: ctx.runId,
+        actor: 'agent',
+        kind: 'tool_request',
+        tool: message.params.name,
+        requestId,
+        trialId: arguments_.trialId ?? null,
+        arguments: arguments_,
+      });
+      const value = await callTool(ctx, message.params.name, arguments_, logFile);
+      appendEvent(runDir, {
+        runId: ctx.runId,
+        actor: 'agent',
+        kind: 'tool_result',
+        tool: message.params.name,
+        requestId,
+        trialId: value.trialId ?? arguments_.trialId ?? null,
+        version: value.version ?? value.activeVersion ?? null,
+        result: value,
+        error: value.status === 'error' ? value.message ?? value.step ?? 'Fehler' : null,
+      });
+      if (archiveDir) syncRun(runDir, archiveDir);
       const isError = value.status === 'error';
       res.writeHead(200, { 'content-type': 'application/json' });
       res.end(JSON.stringify({
@@ -272,6 +394,7 @@ export function createLabMcpServer({ runDir, token, logFile }) {
     }));
   });
   server.on('listening', () => {
+    if (!exposeConfig) return;
     const { port } = server.address();
     writeMcpConfig(runDir, port, token);
   });

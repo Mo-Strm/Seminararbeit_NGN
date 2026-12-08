@@ -26,16 +26,17 @@ Docker Engine 28.4.0 und Home Assistant 2026.4.3 laufen. Der Laborbroker `ngn-la
 | 2 · Rohdaten | eine Bewegung mit Roh- und Referenzzeile belegt | [Paar](harness-bau/belege/2026-12-07_03/s03-06-roh-und-referenz.txt) |
 | 3 · Minimaler Lauf | Lauf anlegen, im Container wiederholen und schließen | [lab-runs.test.mjs](../tests/lab-runs.test.mjs) |
 | 4 · Cursor anbinden | Chat hat abgegeben und dabei Arbeitsbereich A gelesen | [Probelauf](harness-bau/belege/2026-12-07_03/s03-17-versuchsagent.txt) |
-| 5 · Ungewerteter Pilot | ein nicht abgeschotteter Probelauf, keine Gegenprobe | [Probelauf](harness-bau/belege/2026-12-07_03/s03-17-versuchsagent.txt) |
+| 5 · Ungewerteter Pilot | Szenariolauf im Container belegt; SDK-Sitzung, Prüfvorschrift und native Prüfung offen | [Kette cube-demo-kette](harness-bau/belege/2026-12-08_02/s08-02-kette.json) |
 | 6 · Bosch ergänzen | geplant | — |
 
 ## Nächste Etappe
 
-Der Lauf `cube-2026-12-07-1` hat die Version `5f75ecaec1bd` eingereicht. Sie gibt für `presentValue` 0 die Aktion `shake` zurück. Im Live-Fenster des Chats kam nur eine Aufwachmeldung an. Der Chat hat den Betreiberordner gelesen. Der nächste überprüfbare Schritt ist ein Versuch, der diesen Ordner nicht lesen kann.
+`node harness/lab.mjs agent` startet einen Szenariolauf im Container. Die Kette von `cube-demo-kette` steht in [2026-12-08_02](harness-bau/sitzungen/2026-12-08_02.md): Handlung `alpha`, Rohmeldung `k-alpha`, Revision `7f2e26d3b5ab`, verdeckter Satz `demo-pruefsatz-2026-12-08`. Der nächste überprüfbare Schritt ist die festgeschriebene Prüfvorschrift und danach die native Würfelprüfung.
 
 ## Offen
 
-- `versuche/index.json` führt `cube-2026-12-07-1` noch als `open`. Die Abgabe steht im Laufordner. `lab close` ist nicht gelaufen.
+- `versuche/index.json` führt `cube-2026-12-07-1` als `open`. `cube-demo-kette`, `cube-demo-leer` und `cube-demo-widerspruch` sind synthetische Containerläufe mit `executor: fake`. `cube-demo-sdk` ist `offen`.
+- Aus dem Image `node:22-bookworm` bleiben `github.com` und `raw.githubusercontent.com` erreichbar.
 - `sources/Zigbee_Methodenprotokoll.md` ist der Arbeitsentwurf vom 6. Dezember 2026. Die gewertete Prüfvorschrift ist nicht festgeschrieben. Siehe [methodik/README.md](methodik/README.md).
 - Die Automation „3D Drucker Switch“ schaltet `switch.3d_drucker`.
 - Die Aktivierung der Cursor-Regel ist aus dem Chat nicht geprüft.
