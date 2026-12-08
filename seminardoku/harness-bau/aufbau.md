@@ -60,6 +60,6 @@ Stand der Sitzung 2026-12-07_01. Geplante, noch nicht ausgeführte Schritte sind
 
 - `node harness/lab.mjs agent` startet je Lauf einen Container `node:22-bookworm`. Der Arbeitsordner enthält `TASK.md`, `API.md` und `candidate.mjs`. Revisionen liegen im Archiv.
 - `cube-demo-kette` verbindet Handlung `alpha`, Rohmeldung `k-alpha`, Revision `7f2e26d3b5ab` und den verdeckten Satz `demo-pruefsatz-2026-12-08`. Kennzeichnung `testaufnahme`.
-- `cube-demo-sdk` ist offen: `CURSOR_API_KEY` fehlt und `@cursor/sdk` ist nicht installiert.
-- Ein Connect aus demselben Image erreicht `github.com` und `raw.githubusercontent.com`. Der Konverter-Runner bleibt ohne Netz.
-- `npm test` bestand mit 15 Tests. `cube-2026-12-07-1` wurde dabei nicht geändert.
+- `cube-demo-sdk` bleibt der frühere offene Eintrag. Drei geschlossene SDK-Läufe stehen unter `cube-sdk-normal-4`, `cube-sdk-leer-1` und `cube-sdk-widerspruch-1`. Image `ngn-sdk-agent:1.5.5`, Modell `composer-2.5`.
+- Ein Connect aus `node:22-bookworm` erreicht `github.com` und `raw.githubusercontent.com`. Der SDK-Laufcontainer hängt an `ngn-sdk-int` und an der Bridge; dieselben Namen zeigen dort auf `0.0.0.0`. Der Konverter-Runner bleibt ohne Netz.
+- `npm test` bestand mit 16 Tests. `cube-2026-12-07-1` wurde dabei nicht geändert.

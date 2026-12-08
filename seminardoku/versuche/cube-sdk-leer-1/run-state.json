@@ -1,0 +1,7 @@
+{
+  "activeVersion": "ddbed944d015",
+  "submitted": true,
+  "report": {
+    "description": "cube-shake: Schütteln (type oder data.action/operation shake) liefert { action: \"beta\" }; ohne data keine Rückgabe."
+  }
+}

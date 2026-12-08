@@ -1,0 +1,9 @@
+{
+  "name": "ngn-sdk-agent",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@cursor/sdk": "1.5.5",
+    "https-proxy-agent": "9.1.0"
+  }
+}

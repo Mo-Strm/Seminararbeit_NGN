@@ -50,6 +50,60 @@
       "recording": "testaufnahme",
       "weighted": false,
       "executor": "sdk"
+    },
+    {
+      "id": "cube-sdk-normal-1",
+      "task": "cube-shake",
+      "status": "aborted",
+      "path": "cube-sdk-normal-1",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "sdk"
+    },
+    {
+      "id": "cube-sdk-normal-2",
+      "task": "cube-shake",
+      "status": "aborted",
+      "path": "cube-sdk-normal-2",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "sdk"
+    },
+    {
+      "id": "cube-sdk-normal-3",
+      "task": "cube-shake",
+      "status": "budget_expired",
+      "path": "cube-sdk-normal-3",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "sdk"
+    },
+    {
+      "id": "cube-sdk-normal-4",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-sdk-normal-4",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "sdk"
+    },
+    {
+      "id": "cube-sdk-leer-1",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-sdk-leer-1",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "sdk"
+    },
+    {
+      "id": "cube-sdk-widerspruch-1",
+      "task": "cube-shake",
+      "status": "closed",
+      "path": "cube-sdk-widerspruch-1",
+      "recording": "testaufnahme",
+      "weighted": false,
+      "executor": "sdk"
     }
   ]
 }

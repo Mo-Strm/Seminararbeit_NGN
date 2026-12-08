@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { grantedTools } from './agent-container.mjs';
+import { redactText, scrubTree } from './sdk-agent.mjs';
 import { runFakeAgent } from './fake-agent.mjs';
 import { scoreHiddenSet } from './hidden-set.mjs';
 import { createLabMcpServer } from './mcp.mjs';
@@ -94,6 +95,10 @@ export async function runAgentSession({
   scenario = 'demo-normal',
   executor = 'fake',
   runtime = 'process',
+  image = null,
+  sdkVersion = null,
+  promptPrefix = '',
+  externalMcp = false,
   now = new Date().toISOString(),
   hiddenSetPath = path.join(repoRoot, 'seminardoku', 'methodik', 'demo-pruefsatz-2026-12-08.json'),
   executorFn = null,
@@ -109,7 +114,7 @@ export async function runAgentSession({
   fs.mkdirSync(storeDir, { recursive: true });
   fs.mkdirSync(archiveDir, { recursive: true });
   fs.copyFileSync(templatePath, path.join(workDir, 'candidate.mjs'));
-  const prompt = source === 'scenario' ? publicTask(scenario) : '';
+  const prompt = `${promptPrefix}${source === 'scenario' ? publicTask(scenario) : ''}`;
   fs.writeFileSync(path.join(workDir, 'TASK.md'), prompt);
   fs.writeFileSync(path.join(workDir, 'API.md'), '# Schnittstelle\n\nconvert(message) erhält endpoint, cluster, type und data.\nDie Rückgabe ist { action } oder kein Wert.\n');
   const templateHash = crypto.createHash('sha256').update(fs.readFileSync(templatePath)).digest('hex').slice(0, 12);
@@ -129,8 +134,9 @@ export async function runAgentSession({
     executor,
     runtime,
     model,
-    sdkVersion: null,
-    image: runtime === 'container' ? 'node:22-bookworm' : null,
+    sdkVersion,
+    image: image ?? (runtime === 'container' ? 'node:22-bookworm' : null),
+    inputs: executor === 'sdk' ? 'synthetisch' : null,
     budget,
     budgetMs,
     tools: grantedTools,
@@ -168,9 +174,13 @@ export async function runAgentSession({
     scenarioId: scenario,
     exposeConfig: false,
   });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address();
-  const url = `http://127.0.0.1:${port}/mcp`;
+  let port = 0;
+  let url = 'http://sdk-mcp:8080/mcp';
+  if (!externalMcp) {
+    await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+    port = server.address().port;
+    url = `http://127.0.0.1:${port}/mcp`;
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), budgetMs);
   let failure = null;
@@ -198,7 +208,7 @@ export async function runAgentSession({
   if (controller.signal.aborted) manifest.status = 'budget_expired';
   else if (failure) {
     manifest.status = 'aborted';
-    manifest.error = String(failure.message ?? failure).replaceAll(token, '[redacted]');
+    manifest.error = redactText(String(failure.message ?? failure)).replaceAll(token, '[redacted]');
   } else manifest.status = 'closed';
   manifest.closedAt = now;
   writeJson(path.join(archiveDir, 'manifest.json'), manifest);
@@ -223,6 +233,9 @@ export async function runAgentSession({
     weighted: false,
     executor,
   });
+  scrubTree(archiveDir, [token]);
+  scrubTree(workDir, [token]);
+  scrubTree(storeDir, [token]);
   const names = fs.readdirSync(workDir);
   return {
     status: manifest.status,

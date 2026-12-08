@@ -16,7 +16,8 @@ import {
 } from './operator.mjs';
 import { newestLogFile } from './raw-log.mjs';
 import { runAgentSession } from './agent-run.mjs';
-import { createFreshSdkAgent, writeOpenSdkRun } from './sdk-agent.mjs';
+import { sdkImage, sdkVersion, writeOpenSdkRun } from './sdk-agent.mjs';
+import { runSdkContainer, sdkPreamble } from './sdk-run.mjs';
 import { operatorLine } from '../runner/operator-line.mjs';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -323,22 +324,7 @@ async function agent(args) {
       process.stdout.write(`OFFEN ${open.step}\n`);
       return;
     }
-    executorFn = async ({ url, token, workDir, storeDir }) => {
-      const { agent } = await createFreshSdkAgent({
-        model,
-        cwd: workDir,
-        storeDir,
-        mcpUrl: url,
-        mcpToken: token,
-      });
-      try {
-        const taskText = fs.readFileSync(path.join(workDir, 'TASK.md'), 'utf8');
-        const run = await agent.send(taskText);
-        await run.wait();
-      } finally {
-        if (typeof agent[Symbol.asyncDispose] === 'function') await agent[Symbol.asyncDispose]();
-      }
-    };
+    executorFn = (ctx) => runSdkContainer({ ...ctx, model });
   }
   const value = await runAgentSession({
     id,
@@ -350,7 +336,11 @@ async function agent(args) {
     source,
     scenario,
     executor,
-    runtime: executor === 'sdk' ? 'process' : runtime,
+    runtime: executor === 'sdk' ? 'container' : runtime,
+    image: executor === 'sdk' ? sdkImage : null,
+    sdkVersion: executor === 'sdk' ? sdkVersion : null,
+    promptPrefix: executor === 'sdk' ? sdkPreamble : '',
+    externalMcp: executor === 'sdk',
     now: flag(args, '--now'),
     executorFn,
   });

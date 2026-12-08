@@ -71,3 +71,11 @@
 - Erwogene Alternative: Weiter nur ein neues Cursor-Fenster auf dem Laufordner zu öffnen.
 - Auswirkung: `cube-demo-kette` ist ein synthetischer Lauf mit `executor: fake`. Drei SDK-Sitzungen bleiben offen, bis Schlüssel und Paket vorhanden sind. `github.com` ist aus dem Image erreichbar und zählt als offene Grenze. `cube-2026-12-07-1` bleibt der ungewertete Probelauf.
 - Journal: [2026-12-08_02](sitzungen/2026-12-08_02.md)
+
+### D10 · 2026-12-08 · SDK-Image und Netz des Demolaufs
+
+- Entscheidung: Der SDK-Lauf nutzt das Image `ngn-sdk-agent:1.5.5`. Der MCP-Server des Laufs steht im internen Netz `ngn-sdk-int`. Der Agentencontainer hängt zusätzlich an der Bridge, weil der HTTP/2-Kanal des SDK einen CONNECT-Proxy hier nicht trägt. `github.com` und `raw.githubusercontent.com` zeigen in diesem Container auf `0.0.0.0`. Die lokale SDK-Sandbox bleibt aus.
+- Begründung: `Agent.create` über den Allowlist-Proxy erreichte nur `api2.cursor.sh` und `api.cursor.com`. Der anschließende Modellstrom blieb dort in `RetriableError`. Dieselbe Sitzung auf der Bridge rief die MCP-Werkzeuge auf. Die Lumi-Namen bleiben im Laufcontainer unroutbar.
+- Erwogene Alternative: Den Modellstrom weiter nur durch den CONNECT-Proxy zu schicken.
+- Auswirkung: `cube-sdk-normal-4`, `cube-sdk-leer-1` und `cube-sdk-widerspruch-1` sind synthetische SDK-Läufe. `cube-2026-12-07-1` bleibt der ungewertete Probelauf. Der verdeckte Satz `demo-pruefsatz-2026-12-08` ist keine festgeschriebene Würfelvorschrift.
+- Journal: [2026-12-08_03](sitzungen/2026-12-08_03.md)

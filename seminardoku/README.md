@@ -26,17 +26,17 @@ Docker Engine 28.4.0 und Home Assistant 2026.4.3 laufen. Der Laborbroker `ngn-la
 | 2 · Rohdaten | eine Bewegung mit Roh- und Referenzzeile belegt | [Paar](harness-bau/belege/2026-12-07_03/s03-06-roh-und-referenz.txt) |
 | 3 · Minimaler Lauf | Lauf anlegen, im Container wiederholen und schließen | [lab-runs.test.mjs](../tests/lab-runs.test.mjs) |
 | 4 · Cursor anbinden | Chat hat abgegeben und dabei Arbeitsbereich A gelesen | [Probelauf](harness-bau/belege/2026-12-07_03/s03-17-versuchsagent.txt) |
-| 5 · Ungewerteter Pilot | Szenariolauf im Container belegt; SDK-Sitzung, Prüfvorschrift und native Prüfung offen | [Kette cube-demo-kette](harness-bau/belege/2026-12-08_02/s08-02-kette.json) |
+| 5 · Ungewerteter Pilot | Drei synthetische SDK-Läufe geschlossen; Prüfvorschrift und native Prüfung offen | [SDK-Läufe](harness-bau/belege/2026-12-08_03/s08-03-sdk-laeufe.json) |
 | 6 · Bosch ergänzen | geplant | — |
 
 ## Nächste Etappe
 
-`node harness/lab.mjs agent` startet einen Szenariolauf im Container. Die Kette von `cube-demo-kette` steht in [2026-12-08_02](harness-bau/sitzungen/2026-12-08_02.md): Handlung `alpha`, Rohmeldung `k-alpha`, Revision `7f2e26d3b5ab`, verdeckter Satz `demo-pruefsatz-2026-12-08`. Der nächste überprüfbare Schritt ist die festgeschriebene Prüfvorschrift und danach die native Würfelprüfung.
+`node harness/lab.mjs agent --executor sdk` startet das Image `ngn-sdk-agent:1.5.5`. Die Kette von `cube-sdk-normal-4` steht in [2026-12-08_03](harness-bau/sitzungen/2026-12-08_03.md): Handlung `alpha`, Rohmeldung `k-alpha`, Revision `62e149790d38`, verdeckter Satz `demo-pruefsatz-2026-12-08` mit drei Treffern. Der nächste überprüfbare Schritt ist die festgeschriebene Prüfvorschrift und danach die native Würfelprüfung.
 
 ## Offen
 
-- `versuche/index.json` führt `cube-2026-12-07-1` als `open`. `cube-demo-kette`, `cube-demo-leer` und `cube-demo-widerspruch` sind synthetische Containerläufe mit `executor: fake`. `cube-demo-sdk` ist `offen`.
-- Aus dem Image `node:22-bookworm` bleiben `github.com` und `raw.githubusercontent.com` erreichbar.
+- `versuche/index.json` führt `cube-2026-12-07-1` als `open`. `cube-demo-kette`, `cube-demo-leer` und `cube-demo-widerspruch` sind synthetische Containerläufe mit `executor: fake`. `cube-demo-sdk` ist der frühere offene SDK-Eintrag. `cube-sdk-normal-4`, `cube-sdk-leer-1` und `cube-sdk-widerspruch-1` sind geschlossene SDK-Läufe mit synthetischer Eingabe.
+- Aus dem Image `node:22-bookworm` bleiben `github.com` und `raw.githubusercontent.com` erreichbar. Der SDK-Laufcontainer setzt diese Namen auf `0.0.0.0`.
 - `sources/Zigbee_Methodenprotokoll.md` ist der Arbeitsentwurf vom 6. Dezember 2026. Die gewertete Prüfvorschrift ist nicht festgeschrieben. Siehe [methodik/README.md](methodik/README.md).
 - Die Automation „3D Drucker Switch“ schaltet `switch.3d_drucker`.
 - Die Aktivierung der Cursor-Regel ist aus dem Chat nicht geprüft.

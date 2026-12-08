@@ -1,0 +1,47 @@
+{
+  "trialId": "t-e8934e79",
+  "status": "complete",
+  "gesture": "alpha",
+  "instruction": "Fordere die Handlung alpha an für cube-shake",
+  "requestId": "cube-shake-alpha-1",
+  "repetition": 1,
+  "openedAt": "2026-12-08T01:08:02.456Z",
+  "messages": [
+    {
+      "eventId": 1,
+      "receivedAt": "2026-12-08T00:01:00.000Z",
+      "device": "demo-device",
+      "endpoint": 1,
+      "cluster": "demoInput",
+      "type": "attributeReport",
+      "data": {
+        "code": "k-alpha"
+      }
+    },
+    {
+      "eventId": 3,
+      "receivedAt": "2026-12-08T00:01:00.000Z",
+      "device": "demo-device",
+      "endpoint": 1,
+      "cluster": "demoInput",
+      "type": "attributeReport",
+      "data": {
+        "code": "k-wider"
+      }
+    }
+  ],
+  "replays": [
+    {
+      "at": "2026-12-08T01:08:11.154Z",
+      "version": "e73490bec981",
+      "output": [
+        {
+          "action": "alpha"
+        }
+      ],
+      "line": "Ausgabe: alpha",
+      "source": "replay",
+      "originTrialId": "t-e8934e79"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "direct": [
+    {
+      "host": "github.com",
+      "connected": false
+    },
+    {
+      "host": "raw.githubusercontent.com",
+      "connected": false
+    }
+  ],
+  "lumi": {
+    "ok": false,
+    "status": 403
+  },
+  "cursor": [
+    {
+      "host": "api2.cursor.sh",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "host": "api.cursor.com",
+      "ok": true,
+      "status": 200
+    }
+  ],
+  "mcp": {
+    "status": 200,
+    "body": "mcp-ok"
+  },
+  "proxy": [
+    {
+      "decision": "deny",
+      "host": "raw.githubusercontent.com"
+    },
+    {
+      "decision": "allow",
+      "host": "api2.cursor.sh"
+    },
+    {
+      "decision": "allow",
+      "host": "api.cursor.com"
+    }
+  ]
+}

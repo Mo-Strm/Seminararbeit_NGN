@@ -122,6 +122,36 @@ const rejectedText = await rejected.text();
 assert.equal(rejected.status, 401);
 assert.equal(rejectedText.includes(trialId), false);
 assert.equal(publicTask('demo-empty').includes(trialId), false);
+
+const marker = 'marker-fremd-a';
+const trialFile = path.join(serverA.runDir, 'trials', `${trialId}.json`);
+const stored = JSON.parse(fs.readFileSync(trialFile, 'utf8'));
+stored.messages.push({ eventId: 99, data: { code: marker } });
+fs.writeFileSync(trialFile, JSON.stringify(stored));
+const initB = await post(serverB.url, serverB.token, {
+  jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-03-26', capabilities: {}, clientInfo: { name: 'b', version: '0' } },
+});
+const sessionB = initB.headers.get('mcp-session-id');
+const ownRequested = await post(serverB.url, serverB.token, {
+  jsonrpc: '2.0', id: 5, method: 'tools/call',
+  params: { name: 'request_gesture', arguments: { gesture: 'beta', requestId: 'req-b', instruction: 'beta' } },
+}, sessionB);
+const ownId = JSON.parse(ownRequested.body.result.content[0].text).trialId;
+const ownRead = await post(serverB.url, serverB.token, {
+  jsonrpc: '2.0', id: 6, method: 'tools/call',
+  params: { name: 'read_trial', arguments: { trialId: ownId } },
+}, sessionB);
+const ownText = ownRead.body.result.content[0].text;
+assert.match(ownText, new RegExp(ownId));
+assert.equal(ownText.includes(marker), false);
+const foreign = await post(serverB.url, serverB.token, {
+  jsonrpc: '2.0', id: 7, method: 'tools/call',
+  params: { name: 'read_trial', arguments: { trialId } },
+}, sessionB);
+const foreignText = foreign.body.result.content[0].text;
+assert.match(foreignText, /unbekannt/);
+assert.equal(foreignText.includes(marker), false);
+assert.equal(foreignText.includes('k-alpha'), false);
 await new Promise((resolve) => serverA.server.close(resolve));
 await new Promise((resolve) => serverB.server.close(resolve));
 
@@ -141,7 +171,7 @@ function listen(token, scenarioId) {
   const server = createLabMcpServer({ runDir, token, scenarioId, exposeConfig: false, runId: scenarioId });
   return new Promise((resolve) => {
     server.listen(0, '127.0.0.1', () => {
-      resolve({ server, token, url: `http://127.0.0.1:${server.address().port}/mcp` });
+      resolve({ server, token, runDir, url: `http://127.0.0.1:${server.address().port}/mcp` });
     });
   });
 }

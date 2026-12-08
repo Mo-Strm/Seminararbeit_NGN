@@ -1,0 +1,8 @@
+{
+  "activeVersion": "e73490bec981",
+  "submitted": true,
+  "report": {
+    "description": "convert(message): alpha bei demoInput/attributeReport mit data.code k-alpha; sonst kein Wert.",
+    "limitations": "Nur Handlung alpha; andere Gesten (z. B. k-wider) werden ignoriert."
+  }
+}

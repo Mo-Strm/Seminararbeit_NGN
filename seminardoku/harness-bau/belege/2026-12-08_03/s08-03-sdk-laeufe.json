@@ -1,0 +1,62 @@
+{
+  "kind": "sdk-demo",
+  "image": "ngn-sdk-agent:1.5.5",
+  "model": "composer-2.5",
+  "budget": "5m",
+  "inputs": "synthetisch",
+  "recording": "testaufnahme",
+  "hardware": "nicht ausgeführt",
+  "hiddenSet": "demo-pruefsatz-2026-12-08",
+  "technical": [
+    {
+      "id": "cube-sdk-normal-1",
+      "status": "aborted",
+      "cause": "Docker hat den relativen Archivpfad als Volume-Namen gelesen."
+    },
+    {
+      "id": "cube-sdk-normal-2",
+      "status": "aborted",
+      "cause": "Die lokale SDK-Sandbox läuft auf diesem Bind-Mount nicht."
+    },
+    {
+      "id": "cube-sdk-normal-3",
+      "status": "budget_expired",
+      "cause": "Der HTTP/2-Kanal des SDK erreichte die Cursor-Dienste durch den CONNECT-Proxy nicht. Kein Werkzeugaufruf."
+    }
+  ],
+  "runs": [
+    {
+      "id": "cube-sdk-normal-4",
+      "scenario": "demo-normal",
+      "status": "closed",
+      "tools": ["get_task", "request_gesture", "read_trial", "activate_candidate", "replay_trial", "submit_candidate"],
+      "raw": [{ "eventId": 1, "code": "k-alpha" }],
+      "activeAtOutput": "62e149790d38",
+      "liveLine": "Keine Geste.",
+      "submittedRevision": "62e149790d38",
+      "hidden": { "h-alpha": "treffer", "h-leer": "treffer", "h-wider": "treffer" },
+      "net": { "lumi": false, "cursor": true }
+    },
+    {
+      "id": "cube-sdk-leer-1",
+      "scenario": "demo-empty",
+      "status": "closed",
+      "raw": [],
+      "activeAtOutput": null,
+      "submittedRevision": "ddbed944d015",
+      "hidden": { "h-alpha": "abweichung", "h-leer": "treffer", "h-wider": "treffer" },
+      "net": { "lumi": false, "cursor": true }
+    },
+    {
+      "id": "cube-sdk-widerspruch-1",
+      "scenario": "demo-contradiction",
+      "status": "closed",
+      "raw": [{ "eventId": 1, "code": "k-alpha" }, { "eventId": 3, "code": "k-wider" }],
+      "activeAtOutput": null,
+      "replayRevision": "e73490bec981",
+      "submittedRevision": "e73490bec981",
+      "hidden": { "h-alpha": "treffer", "h-leer": "treffer", "h-wider": "treffer" },
+      "net": { "lumi": false, "cursor": true }
+    }
+  ]
+}

@@ -244,7 +244,9 @@ export function createLabMcpServer({
   };
   const sessions = new Set();
   const server = http.createServer(async (req, res) => {
-    if (req.method === 'GET' && new URL(req.url, 'http://127.0.0.1').pathname === '/mcp') {
+    const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
+    process.stdout.write(`mcp ${req.method} ${pathname}\n`);
+    if (req.method === 'GET' && pathname === '/mcp') {
       if (req.headers.authorization !== `Bearer ${token}`) {
         res.writeHead(401).end();
         return;
@@ -268,6 +270,7 @@ export function createLabMcpServer({
       return;
     }
     const message = JSON.parse(await readBody(req));
+    process.stdout.write(`mcp rpc ${message.method || 'notify'}\n`);
     if (message.method === 'initialize') {
       const session = crypto.randomUUID();
       sessions.add(session);

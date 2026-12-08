@@ -1,0 +1,7 @@
+{
+  "source": "Beim SDK-Start von @cursor/sdk 1.5.5 durch den Proxy beobachtet",
+  "hosts": [
+    "api2.cursor.sh",
+    "api.cursor.com"
+  ]
+}

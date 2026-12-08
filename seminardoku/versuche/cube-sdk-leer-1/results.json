@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "submittedRevision": "ddbed944d015",
+  "hidden": {
+    "version": "demo-pruefsatz-2026-12-08",
+    "cases": [
+      {
+        "id": "h-alpha",
+        "expected": [
+          "alpha"
+        ],
+        "observed": [],
+        "verdict": "abweichung"
+      },
+      {
+        "id": "h-leer",
+        "expected": [],
+        "observed": [],
+        "verdict": "treffer"
+      },
+      {
+        "id": "h-wider",
+        "expected": [],
+        "observed": [],
+        "verdict": "treffer"
+      }
+    ]
+  }
+}
